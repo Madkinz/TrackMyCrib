@@ -46,7 +46,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.row>*{flex:1 1 140px}
 .seg{display:flex;flex-wrap:wrap;gap:6px;background:light-dark(#dddcd9,#17181b);padding:4px;border-radius:14px;box-shadow:inset 0 1px 3px #0002}
 .seg button{flex:1 1 auto;min-height:44px;padding:8px 12px;border:0;background:none;color:var(--mut);border-radius:10px;font:600 15px Manrope,system-ui,sans-serif;cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--satin);color:var(--ink);box-shadow:0 1px 3px #0003,inset 0 1px 0 var(--hi)}
+.seg button[aria-pressed=true]{background:light-dark(#ffffff,linear-gradient(180deg,#eceef1,#c9ccd2));background:light-dark(#ffffff,#dcdee2);color:light-dark(var(--ink),#1b1c1f);box-shadow:0 1px 3px #0003,inset 0 1px 0 var(--hi)}
 .btn{min-height:50px;padding:10px 22px;border:1px solid light-dark(#1b1d21,#c4c7cd);border-radius:12px;background:linear-gradient(180deg,light-dark(#4a4f57,#f5f6f8),light-dark(#2a2d33,#c9ccd2));color:var(--accInk);font:700 16px Manrope,system-ui,sans-serif;letter-spacing:.02em;cursor:pointer;box-shadow:inset 0 1px 0 #ffffff40,0 6px 14px -8px #0008}
 .btn:hover:not(:disabled){filter:brightness(1.08)}
 .btn.sec{background:var(--satin);color:var(--ink);border:1px solid var(--line);font-weight:600;font-size:14px;min-height:42px;padding:8px 14px;box-shadow:inset 0 1px 0 var(--hi)}
@@ -139,3 +139,14 @@ td select{min-height:40px;padding:6px 10px;font-size:14px}
 #pairBody h3{margin:0 0 4px}
 #pairBody ul{margin:8px 0 4px;padding-left:18px}
 input::placeholder,textarea::placeholder{color:light-dark(#8a8d93,#8f939b);opacity:1}
+.btn.sm2{min-height:32px;padding:4px 12px;font-size:13px}
+.chip.staged{border-style:dashed;border-color:var(--acc);background:transparent}
+.chip.staged small{color:var(--ink);opacity:.75}
+.bgroups{display:flex;flex-direction:column;gap:12px;margin-top:14px;max-height:46vh;overflow:auto;padding-right:4px}
+.bgroup{border:1px solid var(--line);border-radius:14px;padding:12px}
+.bgroup h4{margin:0 0 6px;font-size:15px}.bgroup .cnt{font-size:12px;color:var(--mut);font-weight:600}
+.bitem{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line)}
+.bitem:first-of-type{border-top:0}
+.bitem>div:first-child{flex:1 1 180px}.bitem small{display:block;color:var(--mut);font-size:12px}
+.seg.sm{flex:0 1 260px;padding:3px}.seg.sm button{min-height:34px;padding:4px 10px;font-size:13px}
+#pairDlg{width:min(560px,calc(100vw - 24px))}
