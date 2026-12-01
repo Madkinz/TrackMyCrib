@@ -195,3 +195,12 @@ input::placeholder,textarea::placeholder{color:light-dark(#8a8d93,#8f939b);opaci
  .otable .btn.sec{font-size:13px;padding:6px 10px;min-height:36px}
 }
 @media(max-width:600px){.otable tr.late td:first-child{box-shadow:none}.otable tr.late{box-shadow:inset 4px 0 0 var(--red)}}
+/* walkthrough */
+.tour-hi{position:relative;z-index:30;outline:3px solid #e9c46a;outline-offset:4px;border-radius:12px;box-shadow:0 0 0 9999px #0008!important;transition:outline-color .2s}
+.tourbox{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:40;width:min(460px,calc(100vw - 24px));background:var(--card);color:var(--ink);border:1px solid #e9c46a;border-radius:16px;padding:16px 18px;box-shadow:0 20px 50px -10px #000c}
+.tourbox.top{bottom:auto;top:18px}
+.tourbox h4{margin:2px 0 6px;font-size:1.1rem}.tourbox p{margin:0 0 12px;line-height:1.45}
+.tourbox .tstep{font-size:12px;font-weight:700;color:#e9c46a;letter-spacing:.04em;text-transform:uppercase}
+.tourbox .trow{display:flex;gap:8px;flex-wrap:wrap}.tourbox .btn{min-height:42px}
+.tips{margin:0 0 8px;padding-left:18px;line-height:1.5}.tips li{margin-bottom:6px}
+#acctMenu .btn{width:100%;margin-top:6px}

@@ -35,7 +35,7 @@
     <button class="jobchip" id="jobChip" hidden></button>
     <div class="mode" id="modeSw" hidden><button data-m="boss" aria-pressed="true">Boss</button><button data-m="foreman" aria-pressed="false">Foreman</button></div>
     <div class="acct" id="acct" hidden><button id="acctBtn" aria-haspopup="true" aria-expanded="false"><span id="acctName">Account</span> ▾</button>
-      <div class="menu" id="acctMenu" hidden><p class="meta" id="acctInfo"></p><button class="btn sec" id="signOut">Sign out</button></div></div>
+      <div class="menu" id="acctMenu" hidden><p class="meta" id="acctInfo"></p><button class="btn sec" id="tutBtn">Tutorial &amp; help</button><button class="btn sec" id="signOut">Sign out</button></div></div>
   </div>
   <nav role="tablist" id="tabs"></nav>
 </header>
@@ -228,6 +228,7 @@
   <datalist id="jobs"></datalist>
 </main>
 <div class="toast" id="toast" role="status"></div>
+<div id="tourBox" class="tourbox" hidden role="status" aria-live="polite"></div>
 <dialog id="pairDlg"><div id="pairBody"></div></dialog>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script src="config.js"></script>
