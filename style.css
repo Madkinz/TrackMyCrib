@@ -156,3 +156,11 @@ input::placeholder,textarea::placeholder{color:light-dark(#8a8d93,#8f939b);opaci
 #invTable select[data-move]{min-width:130px;min-height:40px;padding:6px 10px}
 #invTable td[data-l="Worker"]{min-width:150px}
 @media(max-width:600px){#invTable td:last-child .row{max-width:none;justify-content:flex-start;margin-left:0}}
+.fpick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 18px}
+.fpick button{border:1px solid var(--line);background:var(--satin);color:var(--ink);font:600 14px Manrope,system-ui,sans-serif;padding:8px 14px;min-height:42px;border-radius:99px;cursor:pointer;box-shadow:inset 0 1px 0 var(--hi)}
+.fpick button[aria-pressed=true]{background:light-dark(#2e3238,#dcdee2);color:light-dark(#fff,#1b1c1f);border-color:transparent}
+.fpick .n{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;border-radius:99px;background:var(--line);font-size:12px}
+.fpick button[aria-pressed=true] .n{background:#0002}
+.fgrp{margin-bottom:26px}.fgrp>h3{margin:0 0 10px;font-size:1.2rem;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.fgrp .cnt,.wgrp .cnt{font-size:13px;color:var(--mut);font-weight:600}
+.wgrp{margin:0 0 16px}.wgrp h4{margin:0 0 8px;font-size:1.02rem}
