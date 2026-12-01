@@ -96,6 +96,12 @@ service cloud.firestore {
         allow write: if isBoss(cid);
       }
 
+      // ---------- Kits this company has described (kit # -> parts) ----------
+      match /kits/{kitKey} {
+        allow read: if isMember(cid);
+        allow write: if isBoss(cid);
+      }
+
       // ---------- Which foreman's kit an item is in ----------
       match /assign/{itemId} {
         allow read: if isMember(cid);

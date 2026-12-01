@@ -88,3 +88,18 @@ td select{min-height:40px;padding:6px 10px;font-size:14px}
 .scroll{overflow-x:auto}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-7.8em;color:var(--mut);font-size:12px;font-weight:600}.stack td:empty{display:none}
  h1{flex:1 1 100%}.card{padding:18px 16px}}
+
+/* kit expansion */
+.kitbox{margin:12px 0 4px;padding:14px;border:1px solid var(--line,#cfd3d8);border-radius:12px;background:rgba(255,255,255,.55)}
+.kitbox h3{margin:0 0 4px;font-size:1rem}
+.kitbox .kitrow{display:grid;grid-template-columns:28px 64px 1fr;gap:8px;align-items:center;padding:6px 0;border-top:1px solid rgba(0,0,0,.06)}
+.kitbox .kitrow:first-of-type{border-top:0}
+.kitbox .kitrow input[type=number]{width:64px;padding:6px}
+.kitbox .kitrow input[type=checkbox]{width:20px;height:20px;margin:0}
+.kitbox .kitrow b{font-variant-numeric:tabular-nums}
+.kitbox .kitrow small{display:block;opacity:.75}
+.kitbox .kedit{display:grid;grid-template-columns:1.1fr 64px 1.6fr 36px;gap:8px;align-items:center;margin-top:6px}
+.kitbox .kedit input{margin:0}
+.kitbox .kbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+@media (max-width:560px){.kitbox .kedit{grid-template-columns:1fr 56px 36px}.kitbox .kedit .kn{grid-column:1/-1;order:3}}
+.kitbox .btn.sm{min-height:36px;padding:4px 0;width:36px}

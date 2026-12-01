@@ -180,6 +180,8 @@
           <div><label for="iType">Type</label><select id="iType"><option>Tool</option><option>Battery</option><option>Charger</option><option>Other</option></select></div>
         </div>
         <p class="meta" id="autoHint" style="margin:6px 0 0"></p>
+        <div id="kitBox" class="kitbox" hidden></div>
+        <div id="singleWrap">
         <label for="iName">Description</label><input id="iName" required placeholder="Fills in for Milwaukee model #s, or type your own">
         <div class="row">
           <div id="qtyWrap"><label for="iQty">How many</label><input id="iQty" type="number" min="1" max="50" value="1" inputmode="numeric"></div>
@@ -189,6 +191,7 @@
         <label for="iNotes">Notes</label><input id="iNotes" placeholder="Paint color…">
         <p class="meta" id="qtyHint"></p>
         <div class="row" style="margin-top:12px"><button class="btn" type="submit" id="iSave">Add item</button><button class="btn sec" type="button" id="iCancel" hidden>Cancel edit</button></div>
+        </div>
       </form>
     </div>
     <input id="invQ" placeholder="Search inventory" style="margin-bottom:12px">
