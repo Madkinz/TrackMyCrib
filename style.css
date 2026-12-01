@@ -164,3 +164,10 @@ input::placeholder,textarea::placeholder{color:light-dark(#8a8d93,#8f939b);opaci
 .fgrp{margin-bottom:26px}.fgrp>h3{margin:0 0 10px;font-size:1.2rem;padding-bottom:6px;border-bottom:1px solid var(--line)}
 .fgrp .cnt,.wgrp .cnt{font-size:13px;color:var(--mut);font-weight:600}
 .wgrp{margin:0 0 16px}.wgrp h4{margin:0 0 8px;font-size:1.02rem}
+/* condition colours */
+.c-good{background:var(--grnBg);color:var(--grn)}.c-worn{background:var(--ambBg);color:var(--amb)}.c-bad{background:var(--redBg);color:var(--red)}
+.seg button[aria-pressed=true][data-o=Good]{background:#2f7d50;color:#fff}
+.seg button[aria-pressed=true][data-o=Worn]{background:#c99a22;color:#1b1c1f}
+.seg button[aria-pressed=true][data-o=Damaged],.seg button[aria-pressed=true][data-o=Missing]{background:#b8363e;color:#fff}
+.chip.kc-good{border-left:4px solid #3c9a64}.chip.kc-worn{border-left:4px solid #d4a52a}.chip.kc-bad{border-left:4px solid #d0464e}
+#histTable{overflow-x:auto;border-radius:16px}#histTable td{vertical-align:top}

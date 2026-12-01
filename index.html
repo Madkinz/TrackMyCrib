@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#1e2024"><meta name="color-scheme" content="dark only">
+<meta name="theme-color" content="#e5e4e2">
 <title>Tool Crib</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -119,19 +119,6 @@
     </div>
   </section>
 
-  <section id="v-team" hidden>
-    <div class="teamhead">
-      <div><h2 style="margin:0">My crew</h2><p class="meta" style="margin:4px 0 0">1. Tap tools, then tap who gets them. Do that for as many people as you want. 2. Tap <b>Review &amp; hand out</b> to set one date and job for all of them and each tool's condition. Tap a tool a worker has to take it back.</p></div>
-      <form id="wForm" class="wform" autocomplete="off"><input id="wName" placeholder="Add a crew member's name" maxlength="60"><button class="btn" type="submit">Add</button></form>
-    </div>
-    <div class="board">
-      <div class="pool" id="pool"><h3><span>Ready to hand out <span class="pill p-kit" id="poolN">0</span></span><button type="button" class="btn sec sm2" id="poolAll" hidden>Select all</button></h3><div id="poolChips" class="chips"></div></div>
-      <div id="crewCards" class="ccards"></div>
-    </div>
-    <div id="selBar" class="selbar" hidden></div>
-    <dialog id="pairDlg"><div id="pairBody"></div></dialog>
-  </section>
-
   <section id="v-out" hidden>
     <div class="grid2">
       <form class="card" id="coForm" autocomplete="off">
@@ -193,8 +180,6 @@
           <div><label for="iType">Type</label><select id="iType"><option>Tool</option><option>Battery</option><option>Charger</option><option>Other</option></select></div>
         </div>
         <p class="meta" id="autoHint" style="margin:6px 0 0"></p>
-        <div id="kitBox" class="kitbox" hidden></div>
-        <div id="singleWrap">
         <label for="iName">Description</label><input id="iName" required placeholder="Fills in for Milwaukee model #s, or type your own">
         <div class="row">
           <div id="qtyWrap"><label for="iQty">How many</label><input id="iQty" type="number" min="1" max="50" value="1" inputmode="numeric"></div>
@@ -204,10 +189,9 @@
         <label for="iNotes">Notes</label><input id="iNotes" placeholder="Paint color…">
         <p class="meta" id="qtyHint"></p>
         <div class="row" style="margin-top:12px"><button class="btn" type="submit" id="iSave">Add item</button><button class="btn sec" type="button" id="iCancel" hidden>Cancel edit</button></div>
-        </div>
       </form>
     </div>
-    <div class="row" style="margin-bottom:12px;flex-wrap:nowrap"><input id="invQ" placeholder="Search tools, foremen or workers" style="flex:3 1 0"><select id="invF" aria-label="Show" style="flex:1 1 150px"><option value="">Show all</option><option value="crib">In crib</option><option value="kit">In foreman kits</option><option value="out">With workers</option><option value="warr">At warranty</option><option value="miss">Missing</option><option value="retired">Retired</option></select></div>
+    <input id="invQ" placeholder="Search inventory" style="margin-bottom:12px">
     <div id="invTable"></div>
   </section>
 
@@ -215,8 +199,7 @@
   <section id="v-now" hidden>
     <h2 id="nowTitle">Out with workers</h2>
     <p class="meta">A red edge means it's been out since before today. Tap <b>Return</b> when it comes back.</p>
-    <div id="nowF" class="fpick" hidden></div>
-    <div id="outTags"></div>
+    <div class="tags" id="outTags"></div>
   </section>
 
   <section id="v-hist" hidden>
