@@ -4,15 +4,15 @@
    PICTURE: the working board itself — kit, check-out form, live tags, foreman plates.
    COLOUR and TYPE: platinum #e5e4e2 grounds, graphite ink, satin silver gradients, one deep graphite accent; Manrope.
    LAYOUT: sticky brushed header with tabs, one calm column of generous controls, panels in wrapping grids. */
-:root{color-scheme:light only;
+:root{color-scheme:dark only;
 --bg:light-dark(#e5e4e2,#16171a);--card:light-dark(#fbfbfa,#212327);--ink:light-dark(#24262a,#ecedef);
---mut:light-dark(#686b72,#a3a7b0);--line:light-dark(#c9c8c5,#3a3d43);--hi:light-dark(#ffffff,#4a4e56);
+--mut:light-dark(#686b72,#bcc0c8);--line:light-dark(#c9c8c5,#474b52);--hi:light-dark(#ffffff,#4a4e56);
 --acc:light-dark(#2e3238,#d9dbe0);--accInk:light-dark(#f7f7f6,#1b1c1f);
 --metal:linear-gradient(180deg,light-dark(#fafaf9,#3a3d43) 0%,light-dark(#e3e2df,#2a2c31) 48%,light-dark(#d2d1cd,#232529) 52%,light-dark(#e9e8e5,#2d3035) 100%);
 --satin:linear-gradient(180deg,light-dark(#ffffff,#272a2f),light-dark(#f2f1ef,#1f2125));
 --red:light-dark(#a3242b,#f08a8f);--redBg:light-dark(#f6e4e4,#3a2022);--amb:light-dark(#7a5a12,#e6c47a);--ambBg:light-dark(#f4ecd9,#352d1b);
 --grn:light-dark(#2f6b47,#8fd3a8);--grnBg:light-dark(#e2efe6,#1b2c22);--blu:light-dark(#3a5583,#a9c0e8);--bluBg:light-dark(#e3e9f3,#1e2737)}
-:root,:root[data-theme]{color-scheme:light only}
+:root,:root[data-theme]{color-scheme:dark only}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg)}
 body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;
@@ -50,7 +50,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 .btn{min-height:50px;padding:10px 22px;border:1px solid light-dark(#1b1d21,#c4c7cd);border-radius:12px;background:linear-gradient(180deg,light-dark(#4a4f57,#f5f6f8),light-dark(#2a2d33,#c9ccd2));color:var(--accInk);font:700 16px Manrope,system-ui,sans-serif;letter-spacing:.02em;cursor:pointer;box-shadow:inset 0 1px 0 #ffffff40,0 6px 14px -8px #0008}
 .btn:hover:not(:disabled){filter:brightness(1.08)}
 .btn.sec{background:var(--satin);color:var(--ink);border:1px solid var(--line);font-weight:600;font-size:14px;min-height:42px;padding:8px 14px;box-shadow:inset 0 1px 0 var(--hi)}
-.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn:disabled{opacity:.55;cursor:not-allowed}
 .chk{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;max-height:380px;overflow:auto;padding:2px}
 .chk label{margin:0;display:flex;gap:10px;align-items:center;font-weight:500;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-height:50px;cursor:pointer;background:light-dark(#fff,#1a1b1e)}
 .chk input{width:20px;height:20px;min-height:0;flex:none;accent-color:#3a3e45;box-shadow:none}
@@ -81,7 +81,7 @@ td.nw{white-space:nowrap}
 td .row{flex-wrap:nowrap}td .row>*{flex:0 0 auto}
 td select{min-height:40px;padding:6px 10px;font-size:14px}
 .empty{padding:28px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:16px;background:light-dark(#efeeec,#1b1c1f)}
-.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:linear-gradient(180deg,#3a3e45,#23262b);color:#f2f2f0;padding:12px 20px;border-radius:12px;box-shadow:0 10px 30px -10px #0008;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;z-index:9;font-weight:600}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:linear-gradient(180deg,#3a3e45,#23262b);color:#f2f2f0;padding:12px 20px;border-radius:12px;border:1px solid #5a5e66;box-shadow:0 10px 30px -10px #000c;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;z-index:9;font-weight:600}
 .toast.on{opacity:1}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
 [hidden]{display:none!important}
@@ -138,3 +138,4 @@ td select{min-height:40px;padding:6px 10px;font-size:14px}
 #pairBody{padding:22px}
 #pairBody h3{margin:0 0 4px}
 #pairBody ul{margin:8px 0 4px;padding-left:18px}
+input::placeholder,textarea::placeholder{color:light-dark(#8a8d93,#8f939b);opacity:1}
