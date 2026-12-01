@@ -35,6 +35,8 @@ service cloud.firestore {
 
     match /companies/{cid} {
       allow read: if isMember(cid);
+      // lets a boss find the company they own when signing back in
+      allow list: if signedIn() && resource.data.ownerUid == uid();
       allow create: if signedIn()
         && request.resource.data.ownerUid == uid()
         && existsAfter(memberPath(cid, uid()));
