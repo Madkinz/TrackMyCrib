@@ -98,6 +98,14 @@ service cloud.firestore {
         allow write: if isBoss(cid);
       }
 
+      // ---------- Each foreman's crew (names only; workers don't sign in) ----------
+      match /workers/{wid} {
+        allow read: if isMember(cid);
+        allow create: if isMember(cid) && (request.resource.data.foreman == uid() || isBoss(cid));
+        allow update: if isBoss(cid) || (resource.data.foreman == uid() && request.resource.data.foreman == uid());
+        allow delete: if isBoss(cid) || resource.data.foreman == uid();
+      }
+
       // ---------- Kits this company has described (kit # -> parts) ----------
       match /kits/{kitKey} {
         allow read: if isMember(cid);
