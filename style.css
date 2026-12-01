@@ -171,3 +171,27 @@ input::placeholder,textarea::placeholder{color:light-dark(#8a8d93,#8f939b);opaci
 .seg button[aria-pressed=true][data-o=Damaged],.seg button[aria-pressed=true][data-o=Missing]{background:#b8363e;color:#fff}
 .chip.kc-good{border-left:4px solid #3c9a64}.chip.kc-worn{border-left:4px solid #d4a52a}.chip.kc-bad{border-left:4px solid #d0464e}
 #histTable{overflow-x:auto;border-radius:16px}#histTable td{vertical-align:top}
+/* out now: one section per crew member */
+.nowbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 16px}
+.nowbar input{flex:2 1 220px}.nowbar select{flex:1 1 180px}
+.chkline{display:flex;align-items:center;gap:8px;margin:0;font-weight:600;color:var(--ink);white-space:nowrap}.chkline input{width:20px;height:20px;min-height:0}
+.wsec{background:var(--satin);border:1px solid var(--line);border-radius:16px;margin-bottom:14px;overflow:hidden;box-shadow:inset 0 1px 0 var(--hi)}
+.wsec-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;width:100%;padding:14px 18px;border:0;background:none;color:var(--ink);text-align:left;cursor:pointer;font:inherit}
+.wsec-h .wname{font-size:1.15rem;font-weight:800}.wsec-h .wmeta{color:var(--mut);font-size:14px;font-weight:600}
+.wsec-h .chev{margin-left:auto;color:var(--mut);transition:transform .15s}.wsec.shut .chev{transform:rotate(-90deg)}
+.otable{border:0;border-top:1px solid var(--line);border-radius:0;background:transparent}
+.otable td,.otable th{vertical-align:top}.otable tr.late td:first-child{box-shadow:inset 3px 0 0 var(--red)}
+.otable .btn.sec{min-height:38px;white-space:nowrap}
+@media(max-width:600px){
+ .otable tr{grid-template-columns:1fr auto;column-gap:10px;padding:10px 14px}
+ .otable td{padding:0!important;padding-inline-start:0!important}
+ .otable td::before{display:none}
+ .otable td[data-l="Tool"]{grid-column:1}
+ .otable td[data-l="Item"]{grid-column:1;font-size:13px;color:var(--mut)}
+ .otable td[data-l="Got it"]{grid-column:1;font-size:13px}.otable td[data-l="Got it"] .meta{display:inline;margin-left:6px}
+ .otable td[data-l="Job"]{grid-column:1;font-size:13px;color:var(--mut)}
+ .otable td[data-l="Condition"]{grid-column:2;grid-row:1;text-align:right}
+ .otable td:last-child{grid-column:2;grid-row:2/span 3;align-self:center}
+ .otable .btn.sec{font-size:13px;padding:6px 10px;min-height:36px}
+}
+@media(max-width:600px){.otable tr.late td:first-child{box-shadow:none}.otable tr.late{box-shadow:inset 4px 0 0 var(--red)}}
