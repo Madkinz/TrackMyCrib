@@ -1,0 +1,125 @@
+rules_version = '2';
+// Tool Crib — security rules.
+// Every company lives under /companies/{companyId}. A signed-in person can only
+// read or write inside a company where they have a member record. Nothing here
+// lets one company see or touch another company's data.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function uid() { return request.auth.uid; }
+    function co(cid) { return /databases/$(database)/documents/companies/$(cid); }
+    function memberPath(cid, u) { return /databases/$(database)/documents/companies/$(cid)/members/$(u); }
+
+    function isMember(cid) { return signedIn() && exists(memberPath(cid, uid())); }
+    function myRole(cid) { return get(memberPath(cid, uid())).data.role; }
+    function isBoss(cid) { return isMember(cid) && myRole(cid) == 'boss'; }
+    // Same checks against the state *after* a batched write (used when a company is first created).
+    function isBossAfter(cid) {
+      return signedIn() && existsAfter(memberPath(cid, uid()))
+        && getAfter(memberPath(cid, uid())).data.role == 'boss';
+    }
+
+    // ---------- Who belongs to which company (private to each person) ----------
+    match /users/{userId} {
+      allow read, write: if signedIn() && uid() == userId;
+    }
+
+    // ---------- Join codes: look one up by its exact code only, never list them ----------
+    match /joinCodes/{code} {
+      allow get: if signedIn();
+      allow list: if false;
+      allow create: if isBossAfter(request.resource.data.companyId);
+      allow update, delete: if isBoss(resource.data.companyId);
+    }
+
+    match /companies/{cid} {
+      allow read: if isMember(cid);
+      allow create: if signedIn()
+        && request.resource.data.ownerUid == uid()
+        && existsAfter(memberPath(cid, uid()));
+      allow update: if isBoss(cid) && request.resource.data.ownerUid == resource.data.ownerUid;
+      allow delete: if false;
+
+      // ---------- People in the company ----------
+      match /members/{memberId} {
+        allow read: if isMember(cid);
+
+        allow create: if signedIn() && memberId == uid() && (
+          // The person creating a new company becomes its first boss.
+          (request.resource.data.role == 'boss'
+            && getAfter(co(cid)).data.ownerUid == uid())
+          ||
+          // Anyone else joins as a foreman, and only with a live join code for THIS company.
+          (request.resource.data.role == 'foreman'
+            && request.resource.data.rosterId == ''
+            && request.resource.data.joinCode is string
+            && exists(/databases/$(database)/documents/joinCodes/$(request.resource.data.joinCode))
+            && get(/databases/$(database)/documents/joinCodes/$(request.resource.data.joinCode)).data.companyId == cid
+            && get(/databases/$(database)/documents/joinCodes/$(request.resource.data.joinCode)).data.active == true)
+        );
+
+        // Bosses can change anyone (e.g. make someone a boss). The owner can't be demoted.
+        allow update: if (isBoss(cid)
+            && (memberId != get(co(cid)).data.ownerUid || request.resource.data.role == 'boss'))
+          // A foreman can only change his own job/name and the foreman name he has claimed.
+          || (signedIn() && memberId == uid()
+            && request.resource.data.role == resource.data.role
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['job', 'name', 'rosterId', 'updatedAt'])
+            && (request.resource.data.rosterId == ''
+                || getAfter(/databases/$(database)/documents/companies/$(cid)/claims/$(request.resource.data.rosterId)).data.uid == uid()));
+
+        allow delete: if isBoss(cid) && memberId != get(co(cid)).data.ownerUid;
+      }
+
+      // ---------- Foreman names the boss creates ----------
+      match /roster/{rid} {
+        allow read: if isMember(cid);
+        allow write: if isBoss(cid);
+      }
+
+      // ---------- Who has claimed which foreman name (one person per name) ----------
+      match /claims/{rid} {
+        allow read: if isMember(cid);
+        // One name per person: the same write must point his member record at this name.
+        allow create: if isMember(cid)
+          && request.resource.data.uid == uid()
+          && exists(/databases/$(database)/documents/companies/$(cid)/roster/$(rid))
+          && getAfter(memberPath(cid, uid())).data.rosterId == rid;
+        allow update: if false;
+        allow delete: if isBoss(cid) || (isMember(cid) && resource.data.uid == uid());
+      }
+
+      // ---------- Inventory: bosses only ----------
+      match /items/{itemId} {
+        allow read: if isMember(cid);
+        allow write: if isBoss(cid);
+      }
+
+      // ---------- Which foreman's kit an item is in ----------
+      match /assign/{itemId} {
+        allow read: if isMember(cid);
+        // A foreman can take an item only if nobody has it (create fails when it already exists).
+        allow create: if isBoss(cid)
+          || (isMember(cid) && request.resource.data.foreman == uid()
+              && exists(/databases/$(database)/documents/companies/$(cid)/items/$(itemId)));
+        allow update: if isBoss(cid);
+        allow delete: if isBoss(cid) || (isMember(cid) && resource.data.foreman == uid());
+      }
+
+      // ---------- Check-outs to workers ----------
+      match /checkouts/{coId} {
+        allow read: if isMember(cid);
+        // A foreman can only hand out tools that are in his own kit.
+        allow create: if request.resource.data.returned == false && (isBoss(cid)
+          || (isMember(cid) && request.resource.data.foreman == uid()
+              && get(/databases/$(database)/documents/companies/$(cid)/assign/$(request.resource.data.itemId)).data.foreman == uid()));
+        allow update: if isBoss(cid)
+          || (isMember(cid) && resource.data.foreman == uid()
+              && request.resource.data.foreman == resource.data.foreman
+              && request.resource.data.itemId == resource.data.itemId);
+        allow delete: if isBoss(cid);
+      }
+    }
+  }
+}

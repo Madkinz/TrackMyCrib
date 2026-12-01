@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e5e4e2">
+<title>Tool Crib</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.auth{max-width:440px;margin:6vh auto 0}
+.auth .card{padding:28px}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:50px;border:1px solid var(--line);border-radius:12px;background:light-dark(#fff,#18191c);color:var(--ink);font:600 16px Manrope,system-ui,sans-serif;cursor:pointer;box-shadow:inset 0 1px 0 var(--hi)}
+.gbtn svg{width:20px;height:20px}
+.or{display:flex;align-items:center;gap:12px;color:var(--mut);font-size:13px;margin:18px 0 4px}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.linkbtn{background:none;border:0;color:var(--ink);text-decoration:underline;font:500 14px Manrope,system-ui,sans-serif;cursor:pointer;padding:8px 0;min-height:40px}
+.err{color:var(--red);font-size:14px;min-height:20px;margin-top:10px}
+.acct{position:relative}
+.acct>button{display:flex;align-items:center;gap:8px;font:600 14px Manrope,system-ui,sans-serif;color:var(--ink);background:var(--satin);border:1px solid var(--line);border-radius:99px;padding:6px 14px;min-height:38px;cursor:pointer}
+.menu{position:absolute;right:0;top:calc(100% + 6px);min-width:240px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;box-shadow:0 18px 40px -18px #0008;z-index:8}
+.menu p{margin:4px 8px 10px}
+.menu button{width:100%;text-align:left}
+.code{font:700 clamp(26px,5vw,34px) Manrope,system-ui,sans-serif;letter-spacing:.12em}
+.hero{font-size:clamp(28px,5vw,40px);margin-bottom:8px}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd">
+    <h1 id="brand">Tool Crib</h1>
+    <button class="jobchip" id="jobChip" hidden></button>
+    <div class="mode" id="modeSw" hidden><button data-m="boss" aria-pressed="true">Boss</button><button data-m="foreman" aria-pressed="false">Foreman</button></div>
+    <div class="acct" id="acct" hidden><button id="acctBtn" aria-haspopup="true" aria-expanded="false"><span id="acctName">Account</span> ▾</button>
+      <div class="menu" id="acctMenu" hidden><p class="meta" id="acctInfo"></p><button class="btn sec" id="signOut">Sign out</button></div></div>
+  </div>
+  <nav role="tablist" id="tabs"></nav>
+</header>
+<main>
+  <div class="note" id="status">Loading…</div>
+
+  <!-- ============ SIGN IN ============ -->
+  <section id="v-auth" class="auth" hidden>
+    <div class="card">
+      <h2 class="hero">Sign in</h2>
+      <p class="meta">Track every tool and battery: who has it, which job, what shape it's in.</p>
+      <button class="gbtn" id="gSignIn" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continue with Google</button>
+      <div class="or">or use email</div>
+      <form id="emailForm" autocomplete="on">
+        <label for="eMail">Email</label><input id="eMail" type="email" autocomplete="email" required>
+        <label for="ePass">Password</label><input id="ePass" type="password" autocomplete="current-password" required minlength="6">
+        <div class="row" style="margin-top:16px"><button class="btn" type="submit" id="eIn">Sign in</button><button class="btn sec" type="button" id="eUp">Create account</button></div>
+        <button class="linkbtn" type="button" id="eReset">Forgot password?</button>
+        <div class="err" id="authErr" role="alert"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ START OR JOIN A COMPANY ============ -->
+  <section id="v-onboard" hidden>
+    <p class="meta" id="obMsg" style="max-width:640px"></p>
+    <div class="grid2">
+      <form class="card" id="joinForm" autocomplete="off">
+        <h2>I'm a foreman</h2>
+        <p class="meta">Your boss gives you a join code (or a link that fills it in).</p>
+        <label for="jCode">Join code</label><input id="jCode" required placeholder="e.g. 7KQ4-MZ2P" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:.1em">
+        <button class="btn" type="submit" style="width:100%;margin-top:16px">Join company</button>
+        <div class="err" id="joinErr" role="alert"></div>
+      </form>
+      <form class="card" id="newCoForm" autocomplete="off">
+        <h2>I'm the boss</h2>
+        <p class="meta">Set up your company. You'll add tools and foremen next.</p>
+        <label for="ncName">Company name</label><input id="ncName" required placeholder="Romero Construction">
+        <label for="ncMe">Your name</label><input id="ncMe" required>
+        <button class="btn" type="submit" style="width:100%;margin-top:16px">Create company</button>
+        <div class="err" id="newCoErr" role="alert"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ FOREMAN: PICK YOUR NAME ============ -->
+  <section id="v-noacct" hidden>
+    <div class="card" style="max-width:640px">
+      <h2 id="naTitle">Who are you?</h2>
+      <p class="meta" id="naBody"></p>
+      <div id="pickList" style="display:grid;gap:10px;margin-top:14px"></div>
+    </div>
+  </section>
+
+  <section id="v-setup" hidden>
+    <div class="card" style="max-width:560px">
+      <h2>Your job</h2>
+      <p class="meta">Which job are you running? You can change it any time from the top bar.</p>
+      <form id="setupForm" autocomplete="off">
+        <label for="fName">Your name</label><input id="fName" required>
+        <label for="fJob">Job you're on</label><input id="fJob" list="jobs" required placeholder="e.g. Main St remodel">
+        <button class="btn" type="submit" style="width:100%;margin-top:18px">Save</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ FOREMAN ============ -->
+  <section id="v-kit" hidden>
+    <div class="grid2">
+      <div>
+        <h2>My kit</h2>
+        <p class="meta">Tools you've taken from the crib. You're responsible for these until you send them back.</p>
+        <div id="kitList"></div>
+      </div>
+      <div class="card">
+        <h2>Take tools from the crib</h2>
+        <input id="cribQ" placeholder="Search the crib" style="margin-bottom:10px">
+        <div class="chk" id="cribList"></div>
+        <button class="btn" id="takeBtn" type="button" style="width:100%;margin-top:14px" disabled>Take selected</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="v-out" hidden>
+    <div class="grid2">
+      <form class="card" id="coForm" autocomplete="off">
+        <h2>Give a tool to a worker</h2>
+        <label for="pick">1. Tool or battery from your kit</label>
+        <select id="pick"></select>
+        <div class="empty" id="noPick" hidden></div>
+        <label for="worker">2. Worker's name</label>
+        <input id="worker" list="workers" placeholder="Who is taking it?">
+        <datalist id="workers"></datalist>
+        <label>3. Condition going out</label>
+        <div class="seg" id="coCond"></div>
+        <div id="coChargeWrap" hidden><label>Battery charge</label><div class="seg" id="coCharge"></div></div>
+        <label for="coNotes">Notes</label>
+        <textarea id="coNotes" placeholder="Anything worth noting"></textarea>
+        <p class="meta" id="stamp"></p>
+        <button class="btn" id="coBtn" type="submit" style="width:100%">Check out</button>
+      </form>
+      <div><h2>My crew has</h2><div id="miniOut"></div></div>
+    </div>
+  </section>
+
+  <!-- ============ BOSS ============ -->
+  <section id="v-over" hidden>
+    <div class="stats" id="stats"></div>
+    <h2>Foremen</h2>
+    <div class="fcards" id="fcards"></div>
+  </section>
+
+  <section id="v-crew" hidden>
+    <div class="grid2">
+      <div class="card">
+        <h2>Invite foremen</h2>
+        <p class="meta">Send foremen this link, or have them sign in and type the code.</p>
+        <div class="code" id="joinCode">—</div>
+        <div class="row" style="margin-top:12px"><button class="btn" type="button" id="copyLink">Copy invite link</button><button class="btn sec" type="button" id="newCode">New code</button></div>
+        <p class="meta" style="margin-top:10px">New code turns the old one off. People already in stay in.</p>
+      </div>
+      <form class="card" id="crewForm" autocomplete="off">
+        <h2>Add a foreman name</h2>
+        <label for="cName">Name</label><input id="cName" required placeholder="Dave Romero">
+        <label for="cJob">Job</label><input id="cJob" list="jobs" required placeholder="Main St remodel">
+        <button class="btn" type="submit" style="width:100%;margin-top:18px">Add foreman</button>
+        <p class="meta" style="margin-top:10px">When he joins, he taps his name to claim it.</p>
+      </form>
+    </div>
+    <h2 style="margin-top:28px">Foremen</h2>
+    <div id="crewTable"></div>
+    <h2 style="margin-top:28px">Everyone with access</h2>
+    <div id="peopleTable"></div>
+  </section>
+
+  <section id="v-inv" hidden>
+    <div class="card" id="addCard" style="margin-bottom:18px">
+      <h2 id="addTitle">Add to inventory</h2>
+      <form id="itemForm" autocomplete="off">
+        <div class="row">
+          <div><label for="iCode">Model #</label><input id="iCode" required placeholder="2912-20, 48-11-1850…"></div>
+          <div><label for="iType">Type</label><select id="iType"><option>Tool</option><option>Battery</option><option>Charger</option><option>Other</option></select></div>
+        </div>
+        <label for="iName">Description</label><input id="iName" required placeholder="Hammer drill, 5.0Ah battery…">
+        <div class="row">
+          <div id="qtyWrap"><label for="iQty">How many</label><input id="iQty" type="number" min="1" max="50" value="1" inputmode="numeric"></div>
+          <div id="unitWrap" hidden><label for="iUnit">Unit #</label><input id="iUnit" type="number" min="1" inputmode="numeric"></div>
+          <div id="serialWrap"><label for="iSerial">Serial #</label><input id="iSerial"></div>
+        </div>
+        <label for="iNotes">Notes</label><input id="iNotes" placeholder="Paint color…">
+        <p class="meta" id="qtyHint"></p>
+        <div class="row" style="margin-top:12px"><button class="btn" type="submit" id="iSave">Add item</button><button class="btn sec" type="button" id="iCancel" hidden>Cancel edit</button></div>
+      </form>
+    </div>
+    <input id="invQ" placeholder="Search inventory" style="margin-bottom:12px">
+    <div id="invTable"></div>
+  </section>
+
+  <!-- ============ SHARED ============ -->
+  <section id="v-now" hidden>
+    <h2 id="nowTitle">Out with workers</h2>
+    <p class="meta">A red edge means it's been out since before today. Tap <b>Return</b> when it comes back.</p>
+    <div class="tags" id="outTags"></div>
+  </section>
+
+  <section id="v-hist" hidden>
+    <h2>Check-out history</h2>
+    <input id="hQ" placeholder="Filter by worker, foreman, tool, job…" style="margin-bottom:12px">
+    <div id="histTable" class="scroll"></div>
+  </section>
+  <datalist id="jobs"></datalist>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script src="config.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
