@@ -150,3 +150,9 @@ input::placeholder,textarea::placeholder{color:light-dark(#8a8d93,#8f939b);opaci
 .bitem>div:first-child{flex:1 1 180px}.bitem small{display:block;color:var(--mut);font-size:12px}
 .seg.sm{flex:0 1 260px;padding:3px}.seg.sm button{min-height:34px;padding:4px 10px;font-size:13px}
 #pairDlg{width:min(560px,calc(100vw - 24px))}
+.p-warr{background:light-dark(#e6e0f3,#2b2540);color:light-dark(#5b3f97,#c9b6f2)}
+#invTable td:last-child .row{flex-wrap:wrap;justify-content:flex-end;max-width:240px;margin-left:auto}
+#invTable td:last-child .row>*{flex:0 0 auto}
+#invTable select[data-move]{min-width:130px;min-height:40px;padding:6px 10px}
+#invTable td[data-l="Worker"]{min-width:150px}
+@media(max-width:600px){#invTable td:last-child .row{max-width:none;justify-content:flex-start;margin-left:0}}
