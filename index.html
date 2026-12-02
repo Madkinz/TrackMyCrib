@@ -87,6 +87,12 @@
       <h2 id="naTitle">Who are you?</h2>
       <p class="meta" id="naBody"></p>
       <div id="pickList" style="display:grid;gap:10px;margin-top:14px"></div>
+      <div class="addme"><p class="meta" style="margin:0 0 8px" id="addMeLead">Not on the list? Add yourself so you can get started now.</p>
+        <button class="btn sec" type="button" id="addMeBtn" style="width:100%">I'm not on the list. Add me</button>
+        <form id="addMeForm" hidden autocomplete="off"><label for="amName">Your name</label><input id="amName" required maxlength="60" placeholder="First and last name">
+          <label for="amJob">Job you're running</label><input id="amJob" list="jobs" required maxlength="60" placeholder="e.g. Main St remodel">
+          <div class="row" style="margin-top:12px"><button class="btn" type="submit" id="amGo">Add me and continue</button><button class="btn sec" type="button" id="amCancel">Cancel</button></div>
+          <p class="meta" style="margin:8px 0 0">Your boss will see you on his Foremen list right away.</p></form></div>
     </div>
   </section>
 
@@ -170,11 +176,16 @@
         <div class="code" id="joinCode">—</div>
         <div class="row" style="margin-top:12px"><button class="btn" type="button" id="copyLink">Copy invite link</button><button class="btn sec" type="button" id="newCode">New code</button></div>
         <p class="meta" style="margin-top:10px">New code turns the old one off. People already in stay in.</p>
+        <form id="mailForm" autocomplete="off" style="margin-top:14px"><label for="mailTo">Email the invite (optional)</label>
+          <div class="scanrow"><input id="mailTo" type="email" inputmode="email" placeholder="foreman@email.com"><button class="btn sec scanbtn" type="submit">✉️ Email</button></div>
+          <p class="meta" style="margin:6px 0 0">Opens your email app with the link and code filled in. No email? Just show or text him the code above.</p></form>
+        <button class="btn sec" type="button" id="shareLink" hidden style="margin-top:10px;width:100%">📱 Text or share the invite</button>
       </div>
       <form class="card" id="crewForm" autocomplete="off">
         <h2>Add a foreman name</h2>
         <label for="cName">Name</label><input id="cName" required placeholder="Dave Romero">
         <label for="cJob">Job</label><input id="cJob" list="jobs" required placeholder="Main St remodel">
+        <label for="cEmail">His email <span class="meta" style="font-weight:500">(optional, we'll open an email invite)</span></label><input id="cEmail" type="email" inputmode="email" placeholder="dave@email.com">
         <button class="btn" type="submit" style="width:100%;margin-top:18px">Add foreman</button>
         <p class="meta" style="margin-top:10px">When he joins, he taps his name to claim it.</p>
       </form>

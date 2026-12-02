@@ -77,7 +77,13 @@ service cloud.firestore {
       // ---------- Foreman names the boss creates ----------
       match /roster/{rid} {
         allow read: if isMember(cid);
-        allow write: if isBoss(cid);
+        // The boss adds names. A foreman who joined with the code can add HIMSELF once,
+        // in the same write that claims the name for his own login.
+        allow create: if isBoss(cid)
+          || (isMember(cid) && request.resource.data.selfBy == uid()
+              && get(memberPath(cid, uid())).data.rosterId == ''
+              && getAfter(memberPath(cid, uid())).data.rosterId == rid);
+        allow update, delete: if isBoss(cid);
       }
 
       // ---------- Who has claimed which foreman name (one person per name) ----------
@@ -86,7 +92,7 @@ service cloud.firestore {
         // One name per person: the same write must point his member record at this name.
         allow create: if isMember(cid)
           && request.resource.data.uid == uid()
-          && exists(/databases/$(database)/documents/companies/$(cid)/roster/$(rid))
+          && existsAfter(/databases/$(database)/documents/companies/$(cid)/roster/$(rid))
           && getAfter(memberPath(cid, uid())).data.rosterId == rid;
         allow update: if false;
         allow delete: if isBoss(cid) || (isMember(cid) && resource.data.uid == uid());

@@ -251,3 +251,4 @@ ol.flow{margin:0 0 8px;padding-left:20px;line-height:1.5}ol.flow li{margin-botto
 .scanview{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:4/3}
 .scanview video{width:100%;height:100%;object-fit:cover;display:block}
 .scanframe{position:absolute;inset:18% 12%;border:3px solid #e9c46a;border-radius:14px;box-shadow:0 0 0 9999px #0006}
+.addme{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
