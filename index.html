@@ -10,8 +10,8 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<meta name="app-version" content="20261202c">
-<link rel="stylesheet" href="style.css?v=20261202c">
+<meta name="app-version" content="20261202f">
+<link rel="stylesheet" href="style.css?v=20261202f">
 <style>
 .auth{max-width:440px;margin:6vh auto 0}
 .auth .card{padding:28px}
@@ -240,7 +240,7 @@
   <!-- ============ SHARED ============ -->
   <section id="v-now" hidden>
     <h2 id="nowTitle">Out with workers</h2>
-    <p class="meta">Each crew member's tools are listed oldest first. Tools marked <b>kept overnight</b> went out before today and haven't come back yet. Tap <b>Return / move</b> when a tool comes back or changes hands.</p>
+    <p class="meta">Grouped by the foreman responsible: what's sitting in his supply, then what each worker has, oldest first. <b>Kept overnight</b> means a worker has had it since before today. Tap <b>Return / move</b> when a tool comes back or changes hands.</p>
     <div id="nowF" class="fpick" hidden></div>
     <div class="nowbar"><input id="nowQ" placeholder="Search a tool # or name"><select id="nowW" aria-label="Crew member"><option value="">All crew members</option></select><label class="chkline" title="Tools that went out before today and haven't been returned"><input type="checkbox" id="nowLate"> Only tools kept overnight</label></div>
     <div id="outTags"></div>
@@ -264,6 +264,6 @@
 <dialog id="pairDlg"><div id="pairBody"></div></dialog>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script src="config.js"></script>
-<script type="module" src="app.js?v=20261202c"></script>
+<script type="module" src="app.js?v=20261202f"></script>
 </body>
 </html>
