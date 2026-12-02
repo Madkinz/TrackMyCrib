@@ -119,6 +119,14 @@ service cloud.firestore {
         allow delete: if isBoss(cid);
       }
 
+      // ---------- Crib <-> foreman supply log (date + condition each way). Write-once. ----------
+      match /supplylog/{lid} {
+        allow read: if isMember(cid);
+        allow create: if isMember(cid) && request.resource.data.by == uid()
+          && (isBoss(cid) || request.resource.data.foreman == uid());
+        allow delete: if isBoss(cid);
+      }
+
       // ---------- Barcodes the company has taught the app (UPC -> model) ----------
       match /codes/{code} {
         allow read: if isMember(cid);
