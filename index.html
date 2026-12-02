@@ -10,8 +10,8 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<meta name="app-version" content="20261202h">
-<link rel="stylesheet" href="style.css?v=20261202h">
+<meta name="app-version" content="20261202j">
+<link rel="stylesheet" href="style.css?v=20261202j">
 <style>
 .auth{max-width:440px;margin:6vh auto 0}
 .auth .card{padding:28px}
@@ -229,7 +229,7 @@
         </div>
       </form>
     </div>
-    <div class="row invbar" style="margin-bottom:12px"><input id="invQ" placeholder="Search tools, foremen or workers" style="flex:3 1 0"><button type="button" class="btn sec scanbtn" id="scanFind" title="Scan a tool to find it">📷 Find</button><select id="invF" aria-label="Show" style="flex:1 1 150px"><option value="">Show all</option><option value="crib">In crib</option><option value="kit">In foreman supply</option><option value="out">With workers</option><option value="warr">At warranty</option><option value="miss">Missing</option><option value="retired">Retired</option></select><select id="invS" aria-label="Sort by" style="flex:1 1 170px">
+    <div class="row invbar" style="margin-bottom:12px"><input id="invQ" placeholder="Search tools, foremen or workers" style="flex:3 1 0"><button type="button" class="btn sec scanbtn" id="scanFind" title="Scan a tool to find it">📷 Find</button><select id="invF" aria-label="Show" style="flex:1 1 150px"><option value="">Show all</option><option value="crib">In crib</option><option value="kit">In foreman supply</option><option value="out">With workers</option><option value="warr">At warranty / repair</option><option value="miss">Missing</option><option value="retired">Retired</option></select><select id="invS" aria-label="Sort by" style="flex:1 1 170px">
       <option value="unit:1">Sort: Model # (A–Z)</option><option value="unit:-1">Sort: Model # (Z–A)</option>
       <option value="item:1">Sort: Item name (A–Z)</option><option value="item:-1">Sort: Item name (Z–A)</option>
       <option value="status:1">Sort: Status</option><option value="foreman:1">Sort: Foreman (A–Z)</option><option value="worker:1">Sort: Worker (A–Z)</option>
@@ -246,6 +246,13 @@
     <div class="fpick" id="stTypes" style="margin:0 0 10px"></div>
     <p id="stSum" style="margin:0 0 12px"></p>
     <div id="stTable" class="scroll"></div>
+  </section>
+
+  <section id="v-fix" hidden>
+    <h2 style="margin-bottom:4px">Repairs &amp; replacements</h2>
+    <p class="meta" style="margin:0 0 12px">Everything that's damaged, worn, away for warranty or repair, missing, or needs to be bought again.</p>
+    <div class="fxsum" id="fixSum"></div>
+    <div id="fixBody"></div>
   </section>
 
   <section id="v-now" hidden>
@@ -274,6 +281,6 @@
 <dialog id="pairDlg"><div id="pairBody"></div></dialog>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script src="config.js"></script>
-<script type="module" src="app.js?v=20261202h"></script>
+<script type="module" src="app.js?v=20261202j"></script>
 </body>
 </html>
