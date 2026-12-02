@@ -209,3 +209,9 @@ input::placeholder,textarea::placeholder{color:light-dark(#8a8d93,#8f939b);opaci
 .delbar{background:var(--card);color:var(--ink);border:1px solid var(--line)}
 .btn.danger{background:#b8363e;border-color:#b8363e;color:#fff}
 @media(max-width:600px){#invTable td.selc{padding:6px 14px 0}#invTable td.selc::before{display:none}}
+.danger-zone{margin-top:18px;padding:14px;border:1px solid #b8363e88;border-radius:14px;background:light-dark(#fbeeee,#2a1a1c)}
+.danger-zone h4{margin:0 0 4px;color:var(--red)}
+.rz{border:1px solid #b8363e66;border-radius:12px;padding:10px 14px;margin:8px 0;background:light-dark(#fbeeee,#241819)}
+.rz.keep{border-color:var(--line);background:transparent}
+.rz ul{margin:6px 0 0;padding-left:18px;line-height:1.45}.rz li{margin-bottom:4px}
+#pairBody{max-height:85vh;overflow:auto}

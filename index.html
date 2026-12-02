@@ -35,7 +35,7 @@
     <button class="jobchip" id="jobChip" hidden></button>
     <div class="mode" id="modeSw" hidden><button data-m="boss" aria-pressed="true">Boss</button><button data-m="foreman" aria-pressed="false">Foreman</button></div>
     <div class="acct" id="acct" hidden><button id="acctBtn" aria-haspopup="true" aria-expanded="false"><span id="acctName">Account</span> ▾</button>
-      <div class="menu" id="acctMenu" hidden><p class="meta" id="acctInfo"></p><button class="btn sec" id="tutBtn">Tutorial &amp; help</button><button class="btn sec" id="signOut">Sign out</button></div></div>
+      <div class="menu" id="acctMenu" hidden><p class="meta" id="acctInfo"></p><button class="btn sec" id="setBtn">Company settings</button><button class="btn sec" id="tutBtn">Tutorial &amp; help</button><button class="btn sec" id="signOut">Sign out</button></div></div>
   </div>
   <nav role="tablist" id="tabs"></nav>
 </header>
@@ -217,9 +217,9 @@
   <!-- ============ SHARED ============ -->
   <section id="v-now" hidden>
     <h2 id="nowTitle">Out with workers</h2>
-    <p class="meta">Each crew member's tools are listed oldest first. Tap <b>Return / move</b> when a tool comes back or changes hands.</p>
+    <p class="meta">Each crew member's tools are listed oldest first. Tools marked <b>kept overnight</b> went out before today and haven't come back yet. Tap <b>Return / move</b> when a tool comes back or changes hands.</p>
     <div id="nowF" class="fpick" hidden></div>
-    <div class="nowbar"><input id="nowQ" placeholder="Search a tool # or name"><select id="nowW" aria-label="Crew member"><option value="">All crew members</option></select><label class="chkline"><input type="checkbox" id="nowLate"> Only not back</label></div>
+    <div class="nowbar"><input id="nowQ" placeholder="Search a tool # or name"><select id="nowW" aria-label="Crew member"><option value="">All crew members</option></select><label class="chkline" title="Tools that went out before today and haven't been returned"><input type="checkbox" id="nowLate"> Only tools kept overnight</label></div>
     <div id="outTags"></div>
   </section>
 
