@@ -106,6 +106,13 @@ service cloud.firestore {
         allow delete: if isBoss(cid) || resource.data.foreman == uid();
       }
 
+      // ---------- Tool photos (small JPEGs, max ~900 KB each) ----------
+      match /photos/{pid} {
+        allow read: if isMember(cid);
+        allow create: if isBoss(cid) && request.resource.data.data is string && request.resource.data.data.size() < 900000;
+        allow delete: if isBoss(cid);
+      }
+
       // ---------- Kits this company has described (kit # -> parts) ----------
       match /kits/{kitKey} {
         allow read: if isMember(cid);

@@ -31,7 +31,7 @@
 <body>
 <header>
   <div class="hd">
-    <h1 id="brand">Tool Crib</h1>
+    <h1 id="brand"><span class="logo" id="brandLogoW" hidden><img id="brandLogo" alt=""></span><span id="brandName">Tool Crib</span></h1>
     <button class="jobchip" id="jobChip" hidden></button>
     <div class="mode" id="modeSw" hidden><button data-m="boss" aria-pressed="true">Boss</button><button data-m="foreman" aria-pressed="false">Foreman</button></div>
     <div class="acct" id="acct" hidden><button id="acctBtn" aria-haspopup="true" aria-expanded="false"><span id="acctName">Account</span> ▾</button>
@@ -203,13 +203,20 @@
           <div id="unitWrap" hidden><label for="iUnit">Unit #</label><input id="iUnit" type="number" min="1" inputmode="numeric"></div>
           <div id="serialWrap"><label for="iSerial">Serial #</label><input id="iSerial"></div>
         </div>
+        <div id="photoWrap"><label>Photos <span class="meta" style="font-weight:500">(optional, up to 3)</span></label>
+          <div class="phrow"><label class="btn sec phbtn" for="iPhoto">📷 Add photo</label><input type="file" id="iPhoto" accept="image/*" multiple class="vh"><span class="meta">e.g. the tool and its serial number label</span></div>
+          <div id="iThumbs" class="thumbs"></div><p class="meta" id="photoNote" hidden></p></div>
         <label for="iNotes">Notes</label><input id="iNotes" placeholder="Paint color…">
         <p class="meta" id="qtyHint"></p>
         <div class="row" style="margin-top:12px"><button class="btn" type="submit" id="iSave">Add item</button><button class="btn sec" type="button" id="iCancel" hidden>Cancel edit</button></div>
         </div>
       </form>
     </div>
-    <div class="row" style="margin-bottom:12px;flex-wrap:nowrap"><input id="invQ" placeholder="Search tools, foremen or workers" style="flex:3 1 0"><select id="invF" aria-label="Show" style="flex:1 1 150px"><option value="">Show all</option><option value="crib">In crib</option><option value="kit">In foreman supply</option><option value="out">With workers</option><option value="warr">At warranty</option><option value="miss">Missing</option><option value="retired">Retired</option></select></div>
+    <div class="row invbar" style="margin-bottom:12px"><input id="invQ" placeholder="Search tools, foremen or workers" style="flex:3 1 0"><select id="invF" aria-label="Show" style="flex:1 1 150px"><option value="">Show all</option><option value="crib">In crib</option><option value="kit">In foreman supply</option><option value="out">With workers</option><option value="warr">At warranty</option><option value="miss">Missing</option><option value="retired">Retired</option></select><select id="invS" aria-label="Sort by" style="flex:1 1 170px">
+      <option value="unit:1">Sort: Model # (A–Z)</option><option value="unit:-1">Sort: Model # (Z–A)</option>
+      <option value="item:1">Sort: Item name (A–Z)</option><option value="item:-1">Sort: Item name (Z–A)</option>
+      <option value="status:1">Sort: Status</option><option value="foreman:1">Sort: Foreman (A–Z)</option><option value="worker:1">Sort: Worker (A–Z)</option>
+      <option value="bought:-1">Sort: Bought (newest first)</option><option value="bought:1">Sort: Bought (oldest first)</option></select></div>
     <div id="invTable"></div>
     <div id="invDelBar" class="selbar delbar" hidden></div>
   </section>
