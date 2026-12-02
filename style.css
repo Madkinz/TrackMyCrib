@@ -238,3 +238,9 @@ th.sortable .sarr{margin-left:5px;font-size:10px;opacity:.45}th.sortable.on{colo
 .logoprev img{max-height:60px;max-width:200px;object-fit:contain}
 .logobtns{display:flex;gap:8px;flex-wrap:wrap}.logobtns .btn{margin:0;display:inline-flex;align-items:center;cursor:pointer}
 #pairBody .chkline{white-space:normal;align-items:flex-start;font-weight:500}#pairBody .chkline input{margin-top:2px;flex:0 0 auto}
+details.guide{border:1px solid var(--line);border-radius:12px;padding:0 14px;margin:8px 0;background:light-dark(#fff,#1c1d21)}
+details.guide summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none}details.guide summary::-webkit-details-marker{display:none}
+details.guide summary::after{content:'▾';float:right;color:var(--mut)}details.guide:not([open]) summary::after{content:'▸'}
+details.guide[open]{padding-bottom:8px}
+ol.flow{margin:0 0 8px;padding-left:20px;line-height:1.5}ol.flow li{margin-bottom:6px}
+#pairDlg:has(details.guide){width:min(620px,calc(100vw - 24px))}
