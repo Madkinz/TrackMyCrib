@@ -113,6 +113,12 @@ service cloud.firestore {
         allow delete: if isBoss(cid);
       }
 
+      // ---------- Barcodes the company has taught the app (UPC -> model) ----------
+      match /codes/{code} {
+        allow read: if isMember(cid);
+        allow write: if isBoss(cid);
+      }
+
       // ---------- Kits this company has described (kit # -> parts) ----------
       match /kits/{kitKey} {
         allow read: if isMember(cid);

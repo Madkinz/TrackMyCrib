@@ -190,7 +190,7 @@
       <h2 id="addTitle">Add to inventory</h2>
       <form id="itemForm" autocomplete="off">
         <div class="row">
-          <div><label for="iCode">Model #</label><input id="iCode" required list="models" autocomplete="off" placeholder="Type a Milwaukee # (e.g. 2904-20) or a name"><datalist id="models"></datalist></div>
+          <div><label for="iCode">Model #</label><div class="scanrow"><input id="iCode" required list="models" autocomplete="off" placeholder="Type a Milwaukee # (e.g. 2904-20) or a name"><button type="button" class="btn sec scanbtn" id="scanAdd" title="Scan a barcode or QR code">📷 Scan</button></div><datalist id="models"></datalist></div>
           <div><label for="iType">Type</label><select id="iType"><option>Tool</option><option>Battery</option><option>Charger</option><option>Other</option></select></div>
         </div>
         <p class="meta" id="autoHint" style="margin:6px 0 0"></p>
@@ -212,7 +212,7 @@
         </div>
       </form>
     </div>
-    <div class="row invbar" style="margin-bottom:12px"><input id="invQ" placeholder="Search tools, foremen or workers" style="flex:3 1 0"><select id="invF" aria-label="Show" style="flex:1 1 150px"><option value="">Show all</option><option value="crib">In crib</option><option value="kit">In foreman supply</option><option value="out">With workers</option><option value="warr">At warranty</option><option value="miss">Missing</option><option value="retired">Retired</option></select><select id="invS" aria-label="Sort by" style="flex:1 1 170px">
+    <div class="row invbar" style="margin-bottom:12px"><input id="invQ" placeholder="Search tools, foremen or workers" style="flex:3 1 0"><button type="button" class="btn sec scanbtn" id="scanFind" title="Scan a tool to find it">📷 Find</button><select id="invF" aria-label="Show" style="flex:1 1 150px"><option value="">Show all</option><option value="crib">In crib</option><option value="kit">In foreman supply</option><option value="out">With workers</option><option value="warr">At warranty</option><option value="miss">Missing</option><option value="retired">Retired</option></select><select id="invS" aria-label="Sort by" style="flex:1 1 170px">
       <option value="unit:1">Sort: Model # (A–Z)</option><option value="unit:-1">Sort: Model # (Z–A)</option>
       <option value="item:1">Sort: Item name (A–Z)</option><option value="item:-1">Sort: Item name (Z–A)</option>
       <option value="status:1">Sort: Status</option><option value="foreman:1">Sort: Foreman (A–Z)</option><option value="worker:1">Sort: Worker (A–Z)</option>
@@ -239,6 +239,11 @@
 </main>
 <div class="toast" id="toast" role="status"></div>
 <div id="tourBox" class="tourbox" hidden role="status" aria-live="polite"></div>
+<dialog id="scanDlg"><div class="scanbody"><h3 id="scanTitle">Scan a code</h3>
+  <p class="meta" id="scanHelp" style="margin:0 0 10px">Point the camera at the barcode on the box, the QR code on the tool, or a ONE-KEY tag.</p>
+  <div class="scanview"><video id="scanVideo" playsinline muted></video><div class="scanframe" aria-hidden="true"></div></div>
+  <p class="meta" id="scanMsg" style="margin:10px 0 0" role="status"></p>
+  <div class="row" style="margin-top:12px"><label class="btn sec" for="scanFile">🖼️ Use a photo instead</label><input type="file" id="scanFile" accept="image/*" class="vh"><button type="button" class="btn sec" id="scanClose">Cancel</button></div></div></dialog>
 <dialog id="pairDlg"><div id="pairBody"></div></dialog>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script src="config.js"></script>
