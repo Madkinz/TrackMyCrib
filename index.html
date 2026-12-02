@@ -135,9 +135,10 @@
     <div class="grid2">
       <form class="card" id="coForm" autocomplete="off">
         <h2>Give a tool to a worker</h2>
+        <div class="empty" id="noPick" hidden></div>
+        <div id="coFields">
         <label for="pick">1. Tool or battery from your supply</label>
         <select id="pick"></select>
-        <div class="empty" id="noPick" hidden></div>
         <label for="worker">2. Worker's name</label>
         <input id="worker" list="workers" placeholder="Who is taking it?">
         <datalist id="workers"></datalist>
@@ -148,6 +149,7 @@
         <textarea id="coNotes" placeholder="Anything worth noting"></textarea>
         <p class="meta" id="stamp"></p>
         <button class="btn" id="coBtn" type="submit" style="width:100%">Check out</button>
+        </div>
       </form>
       <div><h2>My crew has</h2><div id="miniOut"></div></div>
     </div>
