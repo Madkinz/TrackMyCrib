@@ -10,8 +10,8 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<meta name="app-version" content="20261203i">
-<link rel="stylesheet" href="style.css?v=20261203i">
+<meta name="app-version" content="20261203j">
+<link rel="stylesheet" href="style.css?v=20261203j">
 <style>
 .auth{max-width:440px;margin:6vh auto 0}
 .auth .card{padding:28px}
@@ -214,7 +214,7 @@
       <h2 id="addTitle">Add to inventory</h2>
       <form id="itemForm" autocomplete="off">
         <div class="row">
-          <div><label for="iCode">Model #</label><div class="scanrow"><input id="iCode" required list="models" autocomplete="off" placeholder="Type a Milwaukee # (e.g. 2904-20) or a name"><button type="button" class="btn sec scanbtn" id="scanAdd" title="Scan a barcode or QR code">📷 Scan</button></div><datalist id="models"></datalist></div>
+          <div><label for="iCode">Model #</label><div class="scanrow"><input id="iCode" name="tool-model" required list="models" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" placeholder="Type a Milwaukee # (e.g. 2904-20) or a name"><button type="button" class="btn sec scanbtn" id="scanAdd" title="Scan a barcode or QR code">📷 Scan</button></div><datalist id="models"></datalist></div>
           <div><label for="iType">Type</label><select id="iType"><option>Tool</option><option>Battery</option><option>Charger</option><option>Other</option></select></div>
         </div>
         <p class="meta" id="autoHint" style="margin:6px 0 0"></p>
@@ -288,6 +288,6 @@
 <dialog id="pairDlg"><div id="pairBody"></div></dialog>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script src="config.js"></script>
-<script type="module" src="app.js?v=20261203i"></script>
+<script type="module" src="app.js?v=20261203j"></script>
 </body>
 </html>
