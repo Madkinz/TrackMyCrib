@@ -318,3 +318,7 @@ body.point main *{cursor:crosshair!important}
 .helpreq{background:#b45309;color:#fff;padding:6px max(16px,calc((100vw - 1100px)/2))}
 .hrrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:4px 0;font-size:14px}
 .hrbtns{display:flex;gap:8px}.helpreq .btn{min-height:34px;padding:4px 14px;font-size:13px}.helpreq .btn.sec{background:#fff2;color:#fff;border-color:#fff5}
+.ghosttour{border-color:#a78bfa!important;pointer-events:none}.ghosttour .btn{pointer-events:none}
+.gtag{display:inline-block;background:#7c5cd6;color:#fff;font:700 11px Manrope,system-ui,sans-serif;padding:2px 8px;border-radius:99px;margin-bottom:6px}
+.ghostdlg{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:42;width:min(560px,calc(100vw - 24px));max-height:78vh;overflow:auto;background:var(--card);color:var(--ink);border:2px solid #a78bfa;border-radius:18px;padding:14px 22px 22px;box-shadow:0 0 0 9999px #0007,0 30px 60px -20px #000c}
+.ghost-tour{outline:3px dashed #e9c46a!important;outline-offset:4px;border-radius:10px}
