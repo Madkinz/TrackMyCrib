@@ -10,8 +10,8 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<meta name="app-version" content="20261203d">
-<link rel="stylesheet" href="style.css?v=20261203d">
+<meta name="app-version" content="20261203e">
+<link rel="stylesheet" href="style.css?v=20261203e">
 <style>
 .auth{max-width:440px;margin:6vh auto 0}
 .auth .card{padding:28px}
@@ -42,6 +42,7 @@
   <div class="supbar" id="supBar" hidden><span>🛟 <b>Support view</b> · read-only · <b id="supName"></b></span><span class="supbtns"><button class="btn sec" type="button" id="supSwitch">Switch company</button><button class="btn sec" type="button" id="supExit">Exit support</button></span><div class="suplive" id="supLive"></div></div>
   <div class="livebar" id="liveBar" hidden><span>🛟 <b>Live help is on.</b> Support can highlight things on your screen for you to tap.</span><button class="btn sec" type="button" id="liveEnd">End help session</button></div>
   <div class="suptip" id="supTip" hidden></div>
+  <div class="ghost" id="ghost" hidden aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M3 2l7 19 2.5-7.5L20 11z" fill="#a78bfa" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg><span>Boss</span></div>
 </header>
 <main>
   <div class="note" id="status">Loading…</div>
@@ -284,6 +285,6 @@
 <dialog id="pairDlg"><div id="pairBody"></div></dialog>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script src="config.js"></script>
-<script type="module" src="app.js?v=20261203d"></script>
+<script type="module" src="app.js?v=20261203e"></script>
 </body>
 </html>
