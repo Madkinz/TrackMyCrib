@@ -14,10 +14,19 @@ service cloud.firestore {
     function isMember(cid) { return signedIn() && exists(memberPath(cid, uid())); }
     function myRole(cid) { return get(memberPath(cid, uid())).data.role; }
     function isBoss(cid) { return isMember(cid) && myRole(cid) == 'boss'; }
+    // App owner support access: READ-ONLY, to every company. You turn this on for your own login
+    // by creating admins/{yourUID} by hand in the Firebase console. Nobody can create it from the app.
+    function isAdmin() { return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
     // Same checks against the state *after* a batched write (used when a company is first created).
     function isBossAfter(cid) {
       return signedIn() && existsAfter(memberPath(cid, uid()))
         && getAfter(memberPath(cid, uid())).data.role == 'boss';
+    }
+
+    // ---------- App owner list (set by hand in the Firebase console only) ----------
+    match /admins/{adminId} {
+      allow read: if signedIn() && uid() == adminId;
+      allow write: if false;
     }
 
     // ---------- Who belongs to which company (private to each person) ----------
@@ -34,7 +43,7 @@ service cloud.firestore {
     }
 
     match /companies/{cid} {
-      allow read: if isMember(cid);
+      allow read: if isMember(cid) || isAdmin();
       // lets a boss find the company they own when signing back in
       allow list: if signedIn() && resource.data.ownerUid == uid();
       allow create: if signedIn()
@@ -45,7 +54,7 @@ service cloud.firestore {
 
       // ---------- People in the company ----------
       match /members/{memberId} {
-        allow read: if isMember(cid);
+        allow read: if isMember(cid) || isAdmin();
 
         allow create: if signedIn() && memberId == uid() && (
           // The person creating a new company becomes its first boss.
@@ -76,7 +85,7 @@ service cloud.firestore {
 
       // ---------- Foreman names the boss creates ----------
       match /roster/{rid} {
-        allow read: if isMember(cid);
+        allow read: if isMember(cid) || isAdmin();
         // The boss adds names. A foreman who joined with the code can add HIMSELF once,
         // in the same write that claims the name for his own login.
         allow create: if isBoss(cid)
@@ -88,7 +97,7 @@ service cloud.firestore {
 
       // ---------- Who has claimed which foreman name (one person per name) ----------
       match /claims/{rid} {
-        allow read: if isMember(cid);
+        allow read: if isMember(cid) || isAdmin();
         // One name per person: the same write must point his member record at this name.
         allow create: if isMember(cid)
           && request.resource.data.uid == uid()
@@ -100,13 +109,13 @@ service cloud.firestore {
 
       // ---------- Inventory: bosses only ----------
       match /items/{itemId} {
-        allow read: if isMember(cid);
+        allow read: if isMember(cid) || isAdmin();
         allow write: if isBoss(cid);
       }
 
       // ---------- Each foreman's crew (names only; workers don't sign in) ----------
       match /workers/{wid} {
-        allow read: if isMember(cid);
+        allow read: if isMember(cid) || isAdmin();
         allow create: if isMember(cid) && (request.resource.data.foreman == uid() || isBoss(cid));
         allow update: if isBoss(cid) || (resource.data.foreman == uid() && request.resource.data.foreman == uid());
         allow delete: if isBoss(cid) || resource.data.foreman == uid();
@@ -114,14 +123,14 @@ service cloud.firestore {
 
       // ---------- Tool photos (small JPEGs, max ~900 KB each) ----------
       match /photos/{pid} {
-        allow read: if isMember(cid);
+        allow read: if isMember(cid) || isAdmin();
         allow create: if isBoss(cid) && request.resource.data.data is string && request.resource.data.data.size() < 900000;
         allow delete: if isBoss(cid);
       }
 
       // ---------- Crib <-> foreman supply log (date + condition each way). Write-once. ----------
       match /supplylog/{lid} {
-        allow read: if isMember(cid);
+        allow read: if isMember(cid) || isAdmin();
         allow create: if isMember(cid) && request.resource.data.by == uid()
           && (isBoss(cid) || request.resource.data.foreman == uid());
         allow delete: if isBoss(cid);
@@ -129,19 +138,19 @@ service cloud.firestore {
 
       // ---------- Barcodes the company has taught the app (UPC -> model) ----------
       match /codes/{code} {
-        allow read: if isMember(cid);
+        allow read: if isMember(cid) || isAdmin();
         allow write: if isBoss(cid);
       }
 
       // ---------- Kits this company has described (kit # -> parts) ----------
       match /kits/{kitKey} {
-        allow read: if isMember(cid);
+        allow read: if isMember(cid) || isAdmin();
         allow write: if isBoss(cid);
       }
 
       // ---------- Which foreman's kit an item is in ----------
       match /assign/{itemId} {
-        allow read: if isMember(cid);
+        allow read: if isMember(cid) || isAdmin();
         // A foreman can take an item only if nobody has it (create fails when it already exists).
         allow create: if isBoss(cid)
           || (isMember(cid) && request.resource.data.foreman == uid()
@@ -152,7 +161,7 @@ service cloud.firestore {
 
       // ---------- Check-outs to workers ----------
       match /checkouts/{coId} {
-        allow read: if isMember(cid);
+        allow read: if isMember(cid) || isAdmin();
         // A foreman can only hand out tools that are in his own kit.
         allow create: if request.resource.data.returned == false && (isBoss(cid)
           || (isMember(cid) && request.resource.data.foreman == uid()
