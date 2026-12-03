@@ -29,6 +29,12 @@ service cloud.firestore {
       allow write: if false;
     }
 
+    // ---------- Live help requests: a boss flags his company; only the app owner can read them ----------
+    match /helpRequests/{hcid} {
+      allow read: if isAdmin();
+      allow write: if isBoss(hcid);
+    }
+
     // ---------- Who belongs to which company (private to each person) ----------
     match /users/{userId} {
       allow read, write: if signedIn() && uid() == userId;

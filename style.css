@@ -315,3 +315,6 @@ body.point main *{cursor:crosshair!important}
 .ghost span{margin-top:16px;background:#7c5cd6;color:#fff;font:700 11px Manrope,system-ui,sans-serif;padding:2px 7px;border-radius:99px}
 .ghost-focus{outline:3px dashed #a78bfa!important;outline-offset:3px}
 #supLive label{white-space:nowrap;display:inline-flex!important;width:auto!important;color:#fff;font-weight:500}
+.helpreq{background:#b45309;color:#fff;padding:6px max(16px,calc((100vw - 1100px)/2))}
+.hrrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:4px 0;font-size:14px}
+.hrbtns{display:flex;gap:8px}.helpreq .btn{min-height:34px;padding:4px 14px;font-size:13px}.helpreq .btn.sec{background:#fff2;color:#fff;border-color:#fff5}
