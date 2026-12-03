@@ -142,6 +142,15 @@ service cloud.firestore {
         allow write: if isBoss(cid);
       }
 
+      // ---------- Live help session: the boss starts/ends it; the app owner may only point ----------
+      match /support/{sid} {
+        allow read: if isMember(cid) || isAdmin();
+        allow create, delete: if isBoss(cid);
+        allow update: if isBoss(cid)
+          || (isAdmin() && resource.data.active == true
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['point', 'label', 'view', 'msg', 'pointAt', 'helper']));
+      }
+
       // ---------- Kits this company has described (kit # -> parts) ----------
       match /kits/{kitKey} {
         allow read: if isMember(cid) || isAdmin();

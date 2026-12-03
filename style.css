@@ -297,7 +297,17 @@ ol.flow{margin:0 0 8px;padding-left:20px;line-height:1.5}ol.flow li{margin-botto
 .supbar .btn{min-height:34px;padding:4px 12px;font-size:13px;background:#fff2;color:#fff;border-color:#fff5}.supbtns{display:flex;gap:8px}
 .suplist{display:grid;gap:8px;margin-top:10px;max-height:55vh;overflow:auto}
 .suprow{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--satin);color:var(--ink);font:inherit;cursor:pointer}.suprow:hover{border-color:var(--acc)}
-body.ro #itemForm,body.ro .card:has(#itemForm),body.ro #crewForm,body.ro .card:has(#crewForm),body.ro #mailForm,body.ro #shareLink,body.ro #newCode,body.ro #invDelBar,body.ro #condAlerts .al-act,body.ro .fx-act button,body.ro #ocMail,body.ro #ocShare,
-body.ro [data-edit],body.ro [data-retire],body.ro [data-bco],body.ro [data-wsend],body.ro [data-wback],body.ro [data-wdead],body.ro [data-found],body.ro [data-rmv],body.ro [data-remail],body.ro [data-unlink],body.ro [data-rm],body.ro [data-del],
-body.ro .selc,body.ro #scanAdd,body.ro .codebar .cb-r{display:none!important}
-body.ro select[data-move]{pointer-events:none;opacity:.7}
+body.ro:not(.point) #itemForm,body.ro:not(.point) .card:has(#itemForm),body.ro:not(.point) #crewForm,body.ro:not(.point) .card:has(#crewForm),body.ro:not(.point) #mailForm,body.ro:not(.point) #shareLink,body.ro:not(.point) #newCode,body.ro:not(.point) #invDelBar,body.ro:not(.point) #condAlerts .al-act,body.ro:not(.point) .fx-act button,body.ro:not(.point) #ocMail,body.ro:not(.point) #ocShare,
+body.ro:not(.point) [data-edit],body.ro:not(.point) [data-retire],body.ro:not(.point) [data-bco],body.ro:not(.point) [data-wsend],body.ro:not(.point) [data-wback],body.ro:not(.point) [data-wdead],body.ro:not(.point) [data-found],body.ro:not(.point) [data-rmv],body.ro:not(.point) [data-remail],body.ro:not(.point) [data-unlink],body.ro:not(.point) [data-rm],body.ro:not(.point) [data-del],
+body.ro:not(.point) .selc,body.ro:not(.point) #scanAdd,body.ro:not(.point) .codebar .cb-r{display:none!important}
+body.ro:not(.point) select[data-move]{pointer-events:none;opacity:.7}
+/* live help */
+.livebar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;background:#1f6f4a;color:#fff;padding:8px max(16px,calc((100vw - 1100px)/2));font-size:14px}
+.livebar .btn{min-height:34px;padding:4px 12px;font-size:13px;background:#fff2;color:#fff;border-color:#fff5}
+.suplive{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px}.suplive input{flex:1 1 220px;min-height:34px;padding:4px 10px;font-size:14px;background:#fff;color:#111;border-radius:8px}
+body.point main *{cursor:crosshair!important}
+.sup-hi{outline:4px solid #a78bfa!important;outline-offset:4px;border-radius:10px;animation:suppulse 1.1s ease-in-out infinite;position:relative;z-index:25}
+@keyframes suppulse{50%{outline-color:#ede9fe;outline-offset:8px}}
+.suptip{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:45;width:min(460px,calc(100vw - 24px));background:#2e2350;color:#fff;border:1px solid #a78bfa;border-radius:16px;padding:14px 16px;box-shadow:0 20px 50px -10px #000c}
+.suptip .btn{min-height:38px;margin-top:10px}
+.suptip.top{bottom:auto;top:18px}

@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1e2024"><meta name="color-scheme" content="dark only">
-<title>Tool Crib</title>
+<title>Track My Crib</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<meta name="app-version" content="20261203a">
-<link rel="stylesheet" href="style.css?v=20261203a">
+<meta name="app-version" content="20261203d">
+<link rel="stylesheet" href="style.css?v=20261203d">
 <style>
 .auth{max-width:440px;margin:6vh auto 0}
 .auth .card{padding:28px}
@@ -32,14 +32,16 @@
 <body>
 <header>
   <div class="hd">
-    <h1 id="brand"><span class="logo" id="brandLogoW" hidden><img id="brandLogo" alt=""></span><span id="brandName">Tool Crib</span></h1>
+    <h1 id="brand"><span class="logo" id="brandLogoW" hidden><img id="brandLogo" alt=""></span><span id="brandName">Track My Crib</span></h1>
     <button class="jobchip" id="jobChip" hidden></button>
     <div class="mode" id="modeSw" hidden><button data-m="boss" aria-pressed="true">Boss</button><button data-m="foreman" aria-pressed="false">Foreman</button></div>
     <div class="acct" id="acct" hidden><button id="acctBtn" aria-haspopup="true" aria-expanded="false"><span id="acctName">Account</span> ▾</button>
-      <div class="menu" id="acctMenu" hidden><p class="meta" id="acctInfo"></p><button class="btn sec" id="supBtn" hidden>🛟 Support: view companies</button><button class="btn sec" id="setBtn">Company settings</button><button class="btn sec" id="tutBtn">Tutorial &amp; help</button><button class="btn sec" id="signOut">Sign out</button></div></div>
+      <div class="menu" id="acctMenu" hidden><p class="meta" id="acctInfo"></p><button class="btn sec" id="helpBtn" hidden>🛟 Live help from support</button><button class="btn sec" id="supBtn" hidden>🛟 Support: view companies</button><button class="btn sec" id="setBtn">Company settings</button><button class="btn sec" id="tutBtn">Tutorial &amp; help</button><button class="btn sec" id="signOut">Sign out</button></div></div>
   </div>
   <nav role="tablist" id="tabs"></nav>
-  <div class="supbar" id="supBar" hidden><span>🛟 <b>Support view</b> · read-only · <b id="supName"></b></span><span class="supbtns"><button class="btn sec" type="button" id="supSwitch">Switch company</button><button class="btn sec" type="button" id="supExit">Exit support</button></span></div>
+  <div class="supbar" id="supBar" hidden><span>🛟 <b>Support view</b> · read-only · <b id="supName"></b></span><span class="supbtns"><button class="btn sec" type="button" id="supSwitch">Switch company</button><button class="btn sec" type="button" id="supExit">Exit support</button></span><div class="suplive" id="supLive"></div></div>
+  <div class="livebar" id="liveBar" hidden><span>🛟 <b>Live help is on.</b> Support can highlight things on your screen for you to tap.</span><button class="btn sec" type="button" id="liveEnd">End help session</button></div>
+  <div class="suptip" id="supTip" hidden></div>
 </header>
 <main>
   <div class="note" id="status">Loading…</div>
@@ -282,6 +284,6 @@
 <dialog id="pairDlg"><div id="pairBody"></div></dialog>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script src="config.js"></script>
-<script type="module" src="app.js?v=20261203a"></script>
+<script type="module" src="app.js?v=20261203d"></script>
 </body>
 </html>
