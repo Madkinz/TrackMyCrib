@@ -16,6 +16,11 @@ service cloud.firestore {
     function isBoss(cid) { return isMember(cid) && myRole(cid) == 'boss'; }
     // App owner support access: READ-ONLY, to every company. You turn this on for your own login
     // by creating admins/{yourUID} by hand in the Firebase console. Nobody can create it from the app.
+    // A walkthrough practice tool created by the person asking
+    function practiceItem(cid, itemId) {
+      return get(/databases/$(database)/documents/companies/$(cid)/items/$(itemId)).data.demo == true
+        && get(/databases/$(database)/documents/companies/$(cid)/items/$(itemId)).data.demoBy == uid();
+    }
     function isAdmin() { return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
     // Same checks against the state *after* a batched write (used when a company is first created).
     function isBossAfter(cid) {
@@ -117,6 +122,9 @@ service cloud.firestore {
       match /items/{itemId} {
         allow read: if isMember(cid) || isAdmin();
         allow write: if isBoss(cid);
+        // Walkthrough: a foreman may add and delete his OWN practice tools (never real inventory).
+        allow create: if isMember(cid) && request.resource.data.demo == true && request.resource.data.demoBy == uid();
+        allow delete: if isMember(cid) && resource.data.demo == true && resource.data.demoBy == uid();
       }
 
       // ---------- Each foreman's crew (names only; workers don't sign in) ----------
@@ -139,7 +147,7 @@ service cloud.firestore {
         allow read: if isMember(cid) || isAdmin();
         allow create: if isMember(cid) && request.resource.data.by == uid()
           && (isBoss(cid) || request.resource.data.foreman == uid());
-        allow delete: if isBoss(cid);
+        allow delete: if isBoss(cid) || (isMember(cid) && resource.data.by == uid() && practiceItem(cid, resource.data.itemId));
       }
 
       // ---------- Barcodes the company has taught the app (UPC -> model) ----------
@@ -185,7 +193,7 @@ service cloud.firestore {
           || (isMember(cid) && resource.data.foreman == uid()
               && request.resource.data.foreman == resource.data.foreman
               && request.resource.data.itemId == resource.data.itemId);
-        allow delete: if isBoss(cid);
+        allow delete: if isBoss(cid) || (isMember(cid) && resource.data.foreman == uid() && practiceItem(cid, resource.data.itemId));
       }
     }
   }
