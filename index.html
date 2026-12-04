@@ -10,8 +10,8 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<meta name="app-version" content="20261203k">
-<link rel="stylesheet" href="style.css?v=20261203k">
+<meta name="app-version" content="20261204a">
+<link rel="stylesheet" href="style.css?v=20261204a">
 <style>
 .auth{max-width:440px;margin:6vh auto 0}
 .auth .card{padding:28px}
@@ -36,7 +36,7 @@
     <button class="jobchip" id="jobChip" hidden></button>
     <div class="mode" id="modeSw" hidden><button data-m="boss" aria-pressed="true">Boss</button><button data-m="foreman" aria-pressed="false">Foreman</button></div>
     <div class="acct" id="acct" hidden><button id="acctBtn" aria-haspopup="true" aria-expanded="false"><span id="acctName">Account</span> ▾</button>
-      <div class="menu" id="acctMenu" hidden><p class="meta" id="acctInfo"></p><p class="meta" id="appVer" style="font-size:11px;opacity:.7;margin:2px 0 4px"></p><button class="btn sec" id="helpBtn" hidden>🛟 Live help from support</button><button class="btn sec" id="supBtn" hidden>🛟 Support: view companies</button><button class="btn sec" id="setBtn">Company settings</button><button class="btn sec" id="tutBtn">Tutorial &amp; help</button><button class="btn sec" id="signOut">Sign out</button></div></div>
+      <div class="menu" id="acctMenu" hidden><p class="meta" id="acctInfo"></p><p class="meta" id="appVer" style="font-size:11px;opacity:.7;margin:2px 0 4px"></p><button class="btn sec" id="helpBtn" hidden>🛟 Live help from support</button><button class="btn sec" id="supBtn" hidden>🛟 Support: view companies</button><button class="btn sec" id="coSwBtn" hidden>🏢 Switch company</button><button class="btn sec" id="coAddBtn" hidden>➕ Join or start another company</button><button class="btn sec" id="setBtn">Company settings</button><button class="btn sec" id="tutBtn">Tutorial &amp; help</button><button class="btn sec" id="signOut">Sign out</button></div></div>
   </div>
   <div class="helpreq" id="helpReqBar" hidden role="alert"></div>
   <nav role="tablist" id="tabs"></nav>
@@ -70,6 +70,7 @@
   <!-- ============ START OR JOIN A COMPANY ============ -->
   <section id="v-onboard" hidden>
     <p class="meta" id="obMsg" style="max-width:640px"></p>
+    <button class="btn sec" id="obBack" type="button" hidden style="margin-bottom:14px">← Back to my company</button>
     <div class="grid2">
       <form class="card" id="joinForm" autocomplete="off">
         <h2>I'm a foreman</h2>
@@ -207,6 +208,7 @@
     <div id="crewTable"></div>
     <h2 style="margin-top:28px">Everyone with access</h2>
     <div id="peopleTable"></div>
+    <p class="meta" style="margin-top:10px;max-width:720px"><b>Co-boss:</b> someone who has joined (as a foreman) can be made a co-boss. A co-boss can do everything you can: add and edit inventory, check tools out, add foremen and see everything. Only you, the owner, can reset the company, and nobody can remove you.</p>
   </section>
 
   <section id="v-inv" hidden>
@@ -288,6 +290,6 @@
 <dialog id="pairDlg"><div id="pairBody"></div></dialog>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script src="config.js"></script>
-<script type="module" src="app.js?v=20261203k"></script>
+<script type="module" src="app.js?v=20261204a"></script>
 </body>
 </html>
