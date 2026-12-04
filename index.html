@@ -10,8 +10,8 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<meta name="app-version" content="20261204c">
-<link rel="stylesheet" href="style.css?v=20261204c">
+<meta name="app-version" content="20261204d">
+<link rel="stylesheet" href="style.css?v=20261204d">
 <style>
 .auth{max-width:440px;margin:6vh auto 0}
 .auth .card{padding:28px}
@@ -224,7 +224,7 @@
         <div class="row"><div style="max-width:260px"><label for="iBought">Date bought</label><input id="iBought" type="date"></div></div>
         <div id="kitBox" class="kitbox" hidden></div>
         <div id="singleWrap">
-        <label for="iName">Description</label><input id="iName" required placeholder="Fills in for Milwaukee #s and models you've added before">
+        <label for="iName">Description</label><input id="iName" required placeholder="Fills in from the model # (or type your own)">
         <div class="row">
           <div id="qtyWrap"><label for="iQty">How many</label><input id="iQty" type="number" min="1" max="50" value="1" inputmode="numeric"></div>
           <div id="unitWrap" hidden><label for="iUnit">Unit #</label><input id="iUnit" type="number" min="1" inputmode="numeric"></div>
@@ -291,6 +291,6 @@
 <dialog id="pairDlg"><div id="pairBody"></div></dialog>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script src="config.js"></script>
-<script type="module" src="app.js?v=20261204c"></script>
+<script type="module" src="app.js?v=20261204d"></script>
 </body>
 </html>
