@@ -361,3 +361,4 @@ body.point main *{cursor:crosshair!important}
 .ghostdd .ddo{padding:6px 10px;border-radius:6px;color:var(--ink);font-size:14px}.ghostdd .ddo.on{background:#5b21b6;color:#fff}
 .ghostdd .gtag{font-size:11px;font-weight:700;color:#c4b5fd;padding:2px 8px 4px}
 @media(max-width:700px){body:has(#tourBox:not([hidden])) .chatw{bottom:auto;top:76px}}
+.tsample{background:#3b2f0b;border:1px solid #e9c46a;color:#fde68a;border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:14px;line-height:1.4}
