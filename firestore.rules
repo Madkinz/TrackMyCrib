@@ -163,6 +163,17 @@ service cloud.firestore {
         allow update: if isBoss(cid)
           || (isAdmin() && resource.data.active == true
               && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['point', 'label', 'view', 'msg', 'pointAt', 'helper']));
+        // Live help chat: only the boss(es) and the app owner, and support can only write while a session is on
+        match /chat/{mid} {
+          allow read: if isBoss(cid) || isAdmin();
+          allow delete: if isBoss(cid);
+          allow create: if request.resource.data.keys().hasOnly(['t', 'by', 'uid', 'at', 'name'])
+            && request.resource.data.t is string && request.resource.data.t.size() > 0 && request.resource.data.t.size() <= 500
+            && request.resource.data.uid == uid()
+            && ((isBoss(cid) && request.resource.data.by == 'boss')
+              || (isAdmin() && request.resource.data.by == 'support'
+                  && get(/databases/$(database)/documents/companies/$(cid)/support/live).data.active == true));
+        }
       }
 
       // ---------- Kits this company has described (kit # -> parts) ----------
