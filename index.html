@@ -10,8 +10,8 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<meta name="app-version" content="20261205a">
-<link rel="stylesheet" href="style.css?v=20261205a">
+<meta name="app-version" content="20261207a">
+<link rel="stylesheet" href="style.css?v=20261207a">
 <style>
 .auth{max-width:440px;margin:6vh auto 0}
 .auth .card{padding:28px}
@@ -219,9 +219,10 @@
       <form id="itemForm" autocomplete="off">
         <div class="row">
           <div id="brandWrap" style="flex:0 1 180px"><label for="iBrand">Brand</label><select id="iBrand"><option>Milwaukee</option><option>DeWalt</option><option>Makita</option><option>Metabo HPT</option><option>Metabo</option><option value="Other">Other brand…</option></select><input id="iBrandO" placeholder="Brand name" hidden style="margin-top:6px"></div>
-          <div><label for="iCode">Model #</label><div class="scanrow"><input id="iCode" type="search" enterkeyhint="done" name="tool-model" required list="models" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. 2904-20 or DCD791"><button type="button" class="btn sec scanbtn" id="scanAdd" title="Scan a barcode or QR code">📷 Scan</button></div><datalist id="models"></datalist></div>
+          <div><label for="iCode">Model #</label><div class="scanrow"><input id="iCode" type="search" enterkeyhint="done" name="tool-model" required autocomplete="off" aria-controls="mPick" autocorrect="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. 2904-20 or DCD791"><button type="button" class="btn sec scanbtn" id="mBrowse" title="Scroll through every model for this brand" aria-expanded="false">☰ List</button><button type="button" class="btn sec scanbtn" id="scanAdd" title="Scan a barcode or QR code">📷 Scan</button></div><datalist id="models"></datalist></div>
           <div><label for="iType">Type</label><select id="iType"><option>Tool</option><option>Battery</option><option>Charger</option><option>Other</option></select></div>
         </div>
+        <div class="mpick" id="mPick" hidden><div class="mp-h"><b id="mpTitle">All models</b><div class="mp-chips" id="mpChips"></div><button type="button" class="mp-x" id="mpX" aria-label="Close list">✕</button></div><div class="mp-l" id="mpList" role="listbox" aria-label="Models"></div></div>
         <p class="meta" id="autoHint" style="margin:6px 0 0"></p>
         <div class="row"><div style="max-width:260px"><label for="iBought">Date bought</label><input id="iBought" type="date"></div></div>
         <div id="kitBox" class="kitbox" hidden></div>
@@ -293,6 +294,6 @@
 <dialog id="pairDlg"><div id="pairBody"></div></dialog>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script src="config.js"></script>
-<script type="module" src="app.js?v=20261205a"></script>
+<script type="module" src="app.js?v=20261207a"></script>
 </body>
 </html>
