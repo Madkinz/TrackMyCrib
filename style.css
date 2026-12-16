@@ -381,3 +381,35 @@ body.point main *{cursor:crosshair!important}
 @media(max-width:700px){.mp-l{max-height:48vh}.mp-r{flex-direction:column;gap:2px}.mp-r b{min-width:0}#mBrowse{padding-left:10px;padding-right:10px}}
 @media(max-width:700px){#brandWrap{order:0;flex:1 1 40%!important}#itemForm .row>div:has(#iType){order:1;flex:1 1 40%}#itemForm .row>div:has(#iCode){order:2}
 .mp-h b{flex:1}.mp-x{order:2}.mp-chips{order:3;flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto}.mp-c{white-space:nowrap}}
+/* ---------- trucks ---------- */
+.tk-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.tk-btns{gap:8px}
+.tkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.tkcard{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.tkcard.use{border-color:light-dark(#d9a441,#7a5a1d)}.tkcard.miss{box-shadow:inset 4px 0 0 var(--red)}
+.tk-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.tk-top h3{margin:0;font-size:18px}
+.tk-with{background:var(--ambBg);border-radius:10px;padding:8px 10px}
+.tk-miss{color:var(--red);font-weight:700;font-size:14px}
+.tk-load{font-size:14px;display:flex;flex-direction:column;gap:3px;flex:1}
+.tk-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}.tk-act .btn{flex:1 1 auto}
+.btn.tks{min-height:34px;padding:4px 14px;width:auto;font-size:13px}
+.tk-pickbar{align-items:center;gap:8px;margin:12px 0 8px}
+.tkpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;max-height:360px;overflow:auto;padding:2px}
+.tkp{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-height:52px}
+.tkp.on{border-color:var(--ink);background:light-dark(#f2f3f5,#23272e)}
+.tkp label{display:flex;align-items:center;gap:8px;cursor:pointer;flex:1;margin:0;font-weight:500}
+.tkp input[type=checkbox],.tkc input[type=checkbox]{width:22px;height:22px;flex:none;margin:0}
+.stepper{display:flex;align-items:center;gap:4px}.stepper .btn{min-height:40px;width:40px;padding:0;margin:0;font-size:20px;line-height:1}
+.stepper input{width:56px;text-align:center;margin:0;padding:8px 4px}
+.stepper.sm .btn{min-height:32px;width:32px;font-size:17px}.stepper.sm input{width:44px;padding:5px 2px}.stepper .tkq{min-width:28px;text-align:center}
+.stackform{display:flex;flex-direction:column;gap:6px}.stackform label{margin-top:6px}
+.tkchk{display:flex;flex-direction:column;gap:6px}
+.tkc{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.tkc label{display:flex;align-items:center;gap:8px;margin:0;font-weight:500}
+.tkm{color:var(--red);font-weight:700;font-size:13px}.tkm input{width:60px;display:inline-block;margin-left:6px;padding:4px 6px}
+.tk-missbox{border:1px solid #b8363e88;background:var(--redBg);border-radius:12px;padding:10px 12px;margin-top:10px}
+.tkrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.tklines .tkrow:last-child{border-bottom:0}
+.tkh{display:flex;flex-direction:column;gap:6px;font-size:14px;max-height:200px;overflow:auto}
+.bad-t{color:var(--red);font-weight:600}
+@media(max-width:700px){.tk-btns{width:100%}.tk-btns .btn{flex:1 1 auto}.tkpick{grid-template-columns:1fr;max-height:46vh}}

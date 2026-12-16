@@ -119,6 +119,22 @@ service cloud.firestore {
       }
 
       // ---------- Inventory: bosses only ----------
+      // Trucks: the boss adds, loads and deletes. A foreman can only take a parked truck (as himself)
+      // or return one he's responsible for, and report missing items when he returns it.
+      match /trucks/{tid} {
+        allow read: if isMember(cid) || isAdmin();
+        allow create, delete: if isBoss(cid);
+        allow update: if isBoss(cid) || (isMember(cid)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['with', 'miss', 'lastUse'])
+          && ((resource.data.get('with', null) == null && request.resource.data.with.by == uid()
+                && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['miss', 'lastUse']))
+            || (resource.data.get('with', null) != null && resource.data.with.by == uid() && request.resource.data.with == null)));
+      }
+      match /trucklog/{lid} {
+        allow read: if isMember(cid) || isAdmin();
+        allow create: if isMember(cid) && request.resource.data.by == uid();
+        allow delete: if isBoss(cid);
+      }
       match /items/{itemId} {
         allow read: if isMember(cid) || isAdmin();
         allow write: if isBoss(cid);

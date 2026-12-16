@@ -10,8 +10,8 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<meta name="app-version" content="20261207a">
-<link rel="stylesheet" href="style.css?v=20261207a">
+<meta name="app-version" content="20261216a">
+<link rel="stylesheet" href="style.css?v=20261216a">
 <style>
 .auth{max-width:440px;margin:6vh auto 0}
 .auth .card{padding:28px}
@@ -260,6 +260,33 @@
     <p id="stSum" style="margin:0 0 12px"></p>
     <div id="stTable" class="scroll"></div>
   </section>
+  <section id="v-truck" hidden>
+    <div class="tk-head"><div><h2 style="margin-bottom:4px">Trucks</h2><p class="meta" id="tkSum" style="margin:0"></p></div>
+      <div class="row tk-btns" id="tkBossBtns"><button class="btn" type="button" id="tkLoadBtn">＋ Load items onto trucks</button><button class="btn sec" type="button" id="tkAddBtn">＋ Add trucks</button></div></div>
+    <div class="card" id="tkAddCard" hidden>
+      <h3 style="margin-top:0">Add trucks</h3>
+      <div class="row"><div style="flex:2 1 220px"><label for="tkName">Name</label><input id="tkName" maxlength="40" placeholder="e.g. Truck, F-250, Van" autocomplete="off"></div>
+        <div style="flex:0 1 130px"><label for="tkCount">How many</label><input id="tkCount" type="number" min="1" max="50" value="1" inputmode="numeric"></div>
+        <div style="flex:2 1 220px"><label for="tkPlate">Plate / unit # (optional)</label><input id="tkPlate" maxlength="40" autocomplete="off"></div></div>
+      <p class="meta" id="tkAddHint" style="margin:8px 0"></p>
+      <div class="row"><button class="btn" type="button" id="tkAddGo">Add truck</button><button class="btn sec" type="button" id="tkAddX">Cancel</button></div>
+    </div>
+    <div class="card" id="tkLoadCard" hidden>
+      <h3 style="margin-top:0">Load items onto trucks</h3>
+      <p class="meta" style="margin-top:-4px">Type an item once, tick the trucks it goes on and how many each. The trucks stay ticked, so you can do the next item right away.</p>
+      <div class="seg" id="tkMode" style="margin-bottom:10px"></div>
+      <div class="row"><div style="flex:3 1 260px"><label for="tkItem">Item</label><input id="tkItem" list="tkItems" maxlength="60" placeholder="e.g. 50 ft extension cord, Packout toolbox, drill bit set" autocomplete="off"><datalist id="tkItems"></datalist></div>
+        <div style="flex:0 1 170px"><label for="tkEach">How many on each</label><div class="stepper"><button type="button" class="btn sec" data-tkeach="-1" aria-label="Less">−</button><input id="tkEach" type="number" min="1" max="99" value="1" inputmode="numeric"><button type="button" class="btn sec" data-tkeach="1" aria-label="More">+</button></div></div></div>
+      <div class="row tk-pickbar"><b>Which trucks?</b><button type="button" class="btn sec tks" data-tksel="all">All</button><button type="button" class="btn sec tks" data-tksel="avail">Only parked</button><button type="button" class="btn sec tks" data-tksel="none">None</button></div>
+      <div id="tkPick" class="tkpick"></div>
+      <p id="tkLoadSum" class="meta" style="margin:10px 0"></p>
+      <div class="row"><button class="btn" type="button" id="tkLoadGo" disabled>Add to trucks</button><button class="btn sec" type="button" id="tkLoadX">Done</button></div>
+    </div>
+    <div class="fpick" id="tkFilter" style="margin:14px 0 10px"></div>
+    <div id="tkGrid" class="tkgrid"></div>
+    <h3 style="margin-top:26px">Truck history</h3>
+    <div id="tkHist"></div>
+  </section>
 
   <section id="v-fix" hidden>
     <h2 style="margin-bottom:4px">Repairs &amp; replacements</h2>
@@ -294,6 +321,6 @@
 <dialog id="pairDlg"><div id="pairBody"></div></dialog>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script src="config.js"></script>
-<script type="module" src="app.js?v=20261207a"></script>
+<script type="module" src="app.js?v=20261216a"></script>
 </body>
 </html>
