@@ -413,3 +413,10 @@ body.point main *{cursor:crosshair!important}
 .tkh{display:flex;flex-direction:column;gap:6px;font-size:14px;max-height:200px;overflow:auto}
 .bad-t{color:var(--red);font-weight:600}
 @media(max-width:700px){.tk-btns{width:100%}.tk-btns .btn{flex:1 1 auto}.tkpick{grid-template-columns:1fr;max-height:46vh}}
+.p-truck{background:light-dark(#e3ecf7,#1c2a3a);color:light-dark(#22558c,#9cc7f3)}
+.linkbtn{background:none;border:0;padding:6px 0 0;color:var(--mut);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;text-align:left}
+.destbox{margin:14px 0 4px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:light-dark(#f6f7f8,#1a1d23)}
+.destbox>label{margin-top:0}
+.destbox .seg{margin-top:6px}
+.tk-pickbar{flex-wrap:wrap}.tk-pickbar .btn{flex:0 0 auto}
+@media(max-width:700px){.tk-pickbar .meta{flex:1 1 100%!important}.tk-pickbar .btn{flex:1 1 0}}

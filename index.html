@@ -10,8 +10,8 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<meta name="app-version" content="20261216a">
-<link rel="stylesheet" href="style.css?v=20261216a">
+<meta name="app-version" content="20261216b">
+<link rel="stylesheet" href="style.css?v=20261216b">
 <style>
 .auth{max-width:440px;margin:6vh auto 0}
 .auth .card{padding:28px}
@@ -219,15 +219,19 @@
       <form id="itemForm" autocomplete="off">
         <div class="row">
           <div id="brandWrap" style="flex:0 1 180px"><label for="iBrand">Brand</label><select id="iBrand"><option>Milwaukee</option><option>DeWalt</option><option>Makita</option><option>Metabo HPT</option><option>Metabo</option><option value="Other">Other brand…</option></select><input id="iBrandO" placeholder="Brand name" hidden style="margin-top:6px"></div>
-          <div><label for="iCode">Model #</label><div class="scanrow"><input id="iCode" type="search" enterkeyhint="done" name="tool-model" required autocomplete="off" aria-controls="mPick" autocorrect="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. 2904-20 or DCD791"><button type="button" class="btn sec scanbtn" id="mBrowse" title="Scroll through every model for this brand" aria-expanded="false">☰ List</button><button type="button" class="btn sec scanbtn" id="scanAdd" title="Scan a barcode or QR code">📷 Scan</button></div><datalist id="models"></datalist></div>
+          <div><label for="iCode">Model #</label><div class="scanrow"><input id="iCode" type="search" enterkeyhint="done" name="tool-model" autocomplete="off" aria-controls="mPick" autocorrect="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. 2904-20 or DCD791"><button type="button" class="btn sec scanbtn" id="mBrowse" title="Scroll through every model for this brand" aria-expanded="false">☰ List</button><button type="button" class="btn sec scanbtn" id="scanAdd" title="Scan a barcode or QR code">📷 Scan</button></div><datalist id="models"></datalist></div>
           <div><label for="iType">Type</label><select id="iType"><option>Tool</option><option>Battery</option><option>Charger</option><option>Other</option></select></div>
         </div>
         <div class="mpick" id="mPick" hidden><div class="mp-h"><b id="mpTitle">All models</b><div class="mp-chips" id="mpChips"></div><button type="button" class="mp-x" id="mpX" aria-label="Close list">✕</button></div><div class="mp-l" id="mpList" role="listbox" aria-label="Models"></div></div>
         <p class="meta" id="autoHint" style="margin:6px 0 0"></p>
         <div class="row"><div style="max-width:260px"><label for="iBought">Date bought</label><input id="iBought" type="date"></div></div>
+        <div id="destBox" class="destbox"><label>Where's it going?</label><div class="seg" id="destSeg"></div>
+          <div id="destF" hidden style="margin-top:8px"><select id="destFsel" aria-label="Which foreman"></select></div>
+          <div id="destT" hidden><div class="row tk-pickbar"><span class="meta" style="flex:1">Tick the trucks and how many go on each.</span><button type="button" class="btn sec tks" data-dsel="all">All</button><button type="button" class="btn sec tks" data-dsel="none">None</button></div><div id="destTlist" class="tkpick"></div></div>
+          <p class="meta" id="destSum" style="margin:8px 0 0"></p></div>
         <div id="kitBox" class="kitbox" hidden></div>
         <div id="singleWrap">
-        <label for="iDesc">Description</label><input id="iDesc" name="tool-desc" autocomplete="off" autocorrect="on" required placeholder="Fills in from the model # (or type your own)">
+        <label for="iDesc">Description</label><input id="iDesc" name="tool-desc" autocomplete="off" autocorrect="on" required placeholder="Fills in from the model #, or type your own (e.g. 50 ft extension cord)">
         <div class="row">
           <div id="qtyWrap"><label for="iQty">How many</label><input id="iQty" type="number" min="1" max="50" value="1" inputmode="numeric"></div>
           <div id="unitWrap" hidden><label for="iUnit">Unit #</label><input id="iUnit" type="number" min="1" inputmode="numeric"></div>
@@ -242,7 +246,7 @@
         </div>
       </form>
     </div>
-    <div class="row invbar" style="margin-bottom:12px"><input id="invQ" placeholder="Search tools, foremen or workers" style="flex:3 1 0"><button type="button" class="btn sec scanbtn" id="scanFind" title="Scan a tool to find it">📷 Find</button><select id="invF" aria-label="Show" style="flex:1 1 150px"><option value="">Show all</option><option value="crib">In crib</option><option value="kit">In foreman supply</option><option value="out">With workers</option><option value="warr">At warranty / repair</option><option value="miss">Missing</option><option value="retired">Retired</option></select><select id="invS" aria-label="Sort by" style="flex:1 1 170px">
+    <div class="row invbar" style="margin-bottom:12px"><input id="invQ" placeholder="Search tools, foremen or workers" style="flex:3 1 0"><button type="button" class="btn sec scanbtn" id="scanFind" title="Scan a tool to find it">📷 Find</button><select id="invF" aria-label="Show" style="flex:1 1 150px"><option value="">Show all</option><option value="crib">In crib</option><option value="truck">On trucks</option><option value="kit">In foreman supply</option><option value="out">With workers</option><option value="warr">At warranty / repair</option><option value="miss">Missing</option><option value="retired">Retired</option></select><select id="invS" aria-label="Sort by" style="flex:1 1 170px">
       <option value="unit:1">Sort: Model # (A–Z)</option><option value="unit:-1">Sort: Model # (Z–A)</option>
       <option value="item:1">Sort: Item name (A–Z)</option><option value="item:-1">Sort: Item name (Z–A)</option>
       <option value="status:1">Sort: Status</option><option value="foreman:1">Sort: Foreman (A–Z)</option><option value="worker:1">Sort: Worker (A–Z)</option>
@@ -262,7 +266,7 @@
   </section>
   <section id="v-truck" hidden>
     <div class="tk-head"><div><h2 style="margin-bottom:4px">Trucks</h2><p class="meta" id="tkSum" style="margin:0"></p></div>
-      <div class="row tk-btns" id="tkBossBtns"><button class="btn" type="button" id="tkLoadBtn">＋ Load items onto trucks</button><button class="btn sec" type="button" id="tkAddBtn">＋ Add trucks</button></div></div>
+      <div class="row tk-btns" id="tkBossBtns"><button class="btn" type="button" id="tkLoadBtn">Move items onto trucks</button><button class="btn sec" type="button" id="tkAddBtn">＋ Add trucks</button></div></div>
     <div class="card" id="tkAddCard" hidden>
       <h3 style="margin-top:0">Add trucks</h3>
       <div class="row"><div style="flex:2 1 220px"><label for="tkName">Name</label><input id="tkName" maxlength="40" placeholder="e.g. Truck, F-250, Van" autocomplete="off"></div>
@@ -272,10 +276,10 @@
       <div class="row"><button class="btn" type="button" id="tkAddGo">Add truck</button><button class="btn sec" type="button" id="tkAddX">Cancel</button></div>
     </div>
     <div class="card" id="tkLoadCard" hidden>
-      <h3 style="margin-top:0">Load items onto trucks</h3>
-      <p class="meta" style="margin-top:-4px">Type an item once, tick the trucks it goes on and how many each. The trucks stay ticked, so you can do the next item right away.</p>
+      <h3 style="margin-top:0">Move items onto trucks</h3>
+      <p class="meta" style="margin-top:-4px">Move things that are already in the crib onto trucks (or back off). Pick the item, tick the trucks and how many on each. The trucks stay ticked for the next item.</p>
       <div class="seg" id="tkMode" style="margin-bottom:10px"></div>
-      <div class="row"><div style="flex:3 1 260px"><label for="tkItem">Item</label><input id="tkItem" list="tkItems" maxlength="60" placeholder="e.g. 50 ft extension cord, Packout toolbox, drill bit set" autocomplete="off"><datalist id="tkItems"></datalist></div>
+      <div class="row"><div style="flex:3 1 260px"><label for="tkItem">What's going on?</label><select id="tkItem"></select><button type="button" class="linkbtn" id="tkGoInv">Bought something new? Add it in Inventory and pick the trucks there.</button></div>
         <div style="flex:0 1 170px"><label for="tkEach">How many on each</label><div class="stepper"><button type="button" class="btn sec" data-tkeach="-1" aria-label="Less">−</button><input id="tkEach" type="number" min="1" max="99" value="1" inputmode="numeric"><button type="button" class="btn sec" data-tkeach="1" aria-label="More">+</button></div></div></div>
       <div class="row tk-pickbar"><b>Which trucks?</b><button type="button" class="btn sec tks" data-tksel="all">All</button><button type="button" class="btn sec tks" data-tksel="avail">Only parked</button><button type="button" class="btn sec tks" data-tksel="none">None</button></div>
       <div id="tkPick" class="tkpick"></div>
@@ -321,6 +325,6 @@
 <dialog id="pairDlg"><div id="pairBody"></div></dialog>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script src="config.js"></script>
-<script type="module" src="app.js?v=20261216a"></script>
+<script type="module" src="app.js?v=20261216b"></script>
 </body>
 </html>
